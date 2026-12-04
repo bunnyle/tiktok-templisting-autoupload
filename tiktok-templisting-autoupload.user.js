@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.30
+// @version      7.31
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -164,8 +164,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.30'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规"};
+  const VER = '7.31'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -2480,6 +2480,7 @@ function ttfillMain() {
           <button class="btn ghost" id="ttf-livediag">${L('直播診斷', 'Live diagnostics')}</button>
           <button class="btn ghost" id="ttf-netdiag">${L('網路診斷', 'Network diagnostics')}</button>
         </div>
+        <div id="ttf-teambox"></div>
       </div>
       <input class="inp search" type="text" id="ttf-liveq" placeholder="${L('搜尋編號 / 客人 / listing…', 'Search no. / customer / listing…')}" style="margin-top:10px">
       <div class="msg" id="ttf-livemsg"></div>
@@ -3044,6 +3045,102 @@ function ttfillMain() {
     logSave(e, doc);
     return L('已下載 ', 'Downloaded ') + logFile(e) + L(`（${e.rows.length} 條）`, ` (${e.rows.length} rows)`);
   }
+  // ===== LiveStock 對接（需要密碼才會出現）=====
+  // 小助手只負責「送出」：把場次記錄（評論＋得標＋付款）用 postMessage 交給你自己的 LiveStock 網頁。
+  // 兩邊互不修改對方的資料：這裡不會讀取 LiveStock，LiveStock 也不會改動小助手的記錄，配對在 LiveStock 那邊做。
+  const TEAM_HASH = '4047ba5354e9140b163dd16a3268c508775a70b86acfb310af9e4351557d5bf9';
+  const teamOn = () => state.teamTok === TEAM_HASH;
+  let teamWin = null, teamLastT = 0, teamBusy = false;
+  async function teamUnlock(pw) {
+    try {
+      const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ttf-team:' + String(pw || '').trim()));
+      const hex = [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
+      if (hex !== TEAM_HASH) return false;
+      state.teamTok = hex; saveState(); return true;
+    } catch (e) { return false; }
+  }
+  const teamOrigin = () => {
+    let u = state.teamUrl;
+    if (!u) {
+      u = prompt(L('LiveStock 網址（例如 https://xxx.netlify.app）', 'LiveStock URL (e.g. https://xxx.netlify.app)')); if (!u) return '';
+      u = u.trim(); if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      try { u = new URL(u).origin; } catch (e) { return ''; }
+      state.teamUrl = u; saveState();
+    }
+    return u;
+  };
+  async function teamEntry() {
+    logFlush(); await logPump();
+    const key = logKey(Date.now());
+    return logCache.get(key) || await logTx('readonly', (st) => st.get(key));
+  }
+  const teamPayload = (e, rows) => ({ type: 'ttf-sync', v: 1, key: e.key, date: e.date, label: e.session, rows });
+  // 手動上傳（需要在按鈕點擊中呼叫，才不會被瀏覽器擋彈出視窗）
+  async function teamUpload(e, msgEl) {
+    const say = (t) => { if (msgEl) { msgEl.textContent = t; msgEl.className = 'msg'; } };
+    try {
+      if (!teamOn()) return say(L('請先輸入密碼解鎖', 'Unlock first'));
+      const origin = teamOrigin(); if (!origin) return say(L('已取消', 'Cancelled'));
+      if (!e || !e.rows || !e.rows.length) return say(L('這個場次還沒有記錄', 'No records for this session yet'));
+      const w = window.open(origin + '/#ttf-sync', 'ttf_livestock');
+      if (!w) return say(L('瀏覽器擋了彈出視窗，請允許後再按一次', 'Popup blocked — allow popups and try again'));
+      say(L('連接 LiveStock…（如果它要登入，請先登入）', 'Connecting to LiveStock… (log in there if asked)'));
+      const payload = teamPayload(e, e.rows);
+      await new Promise((res) => {
+        let sent = false, tries = 0;
+        const fin = (t, ok) => { clearInterval(iv); window.removeEventListener('message', on); say(t); if (ok) { teamWin = w; teamLastT = Math.max(0, ...e.rows.map((r) => r[0])); } res(); };
+        const on = (ev) => {
+          if (ev.origin !== origin || !ev.data) return;
+          if (ev.data.type === 'ttf-ready' && !sent) { sent = true; say(L('上傳中…', 'Uploading…')); w.postMessage(payload, origin); }
+          else if (ev.data.type === 'ttf-ack') fin(ev.data.ok ? L(`已上傳到 LiveStock（${ev.data.rows} 條，得標 ${ev.data.wins} 筆）`, `Uploaded to LiveStock (${ev.data.rows} rows, ${ev.data.wins} wins)`) : L('LiveStock 回報失敗：', 'LiveStock reported an error: ') + (ev.data.err || ''), ev.data.ok);
+        };
+        window.addEventListener('message', on);
+        const iv = setInterval(() => {
+          if (w.closed) return fin(L('LiveStock 視窗被關掉了', 'The LiveStock window was closed'));
+          if (++tries > 100) return fin(L('等太久了，LiveStock 沒有回應（有登入嗎？網址對嗎？）', 'Timed out — no response from LiveStock (logged in? correct URL?)'));
+          if (!sent) { try { w.postMessage({ type: 'ttf-hello' }, origin); } catch (x) { /* ignore */ } }
+        }, 600);
+      });
+    } catch (x) { say(L('上傳失敗：', 'Upload failed: ') + ((x && x.message) || x)); }
+  }
+  // 自動同步：LiveStock 視窗（用過一次手動上傳後保持開著）開著時，每 30 秒只送出新增的記錄
+  setInterval(async () => {
+    try {
+      if (teamBusy || !teamOn() || !state.teamSync || !teamWin || teamWin.closed || !isPro()) return;
+      teamBusy = true;
+      const e = await teamEntry(); if (!e) return;
+      const rows = e.rows.filter((r) => r[0] > teamLastT); if (!rows.length) return;
+      teamWin.postMessage(teamPayload(e, rows), state.teamUrl);
+      teamLastT = Math.max(...rows.map((r) => r[0]));
+    } catch (x) { LOG('LiveStock 同步', x); } finally { teamBusy = false; }
+  }, 30000);
+  function teamRow(row, e) {
+    if (!teamOn()) return;
+    const b = document.createElement('button'); b.className = 'btn dark'; b.textContent = '⬆ LiveStock';
+    b.title = L('上傳這個場次的評論、得標、付款到 LiveStock', 'Upload this session\'s chat, wins and payments to LiveStock');
+    b.onclick = () => teamUpload(e, $('ttf-livemsg'));
+    row.insertBefore(b, row.querySelectorAll('button')[1] || null);
+  }
+  function teamInit() {
+    const box = $('ttf-teambox'); if (!box) return;
+    const paint = () => {
+      if (!teamOn()) {
+        box.innerHTML = `<div class="meta" style="margin-top:10px">${L('🔒 內部功能', '🔒 Internal feature')}</div><div class="btnrow"><input class="inp" type="password" id="ttf-teampw" placeholder="${L('密碼', 'Password')}" style="flex:1"><button class="btn ghost" id="ttf-teamgo">${L('解鎖', 'Unlock')}</button></div>`;
+        $('ttf-teamgo').onclick = async () => { const ok = await teamUnlock($('ttf-teampw').value); if (ok) { paint(); paintLogs(); } else { $('ttf-teampw').value = ''; $('ttf-teampw').placeholder = L('密碼不對', 'Wrong password'); } };
+        return;
+      }
+      box.innerHTML = `<div class="meta" style="margin-top:10px">${L('LiveStock 對接', 'LiveStock link')} · ${escapeHtml(state.teamUrl || L('尚未設定網址', 'URL not set'))}</div>
+        <button class="btn block" id="ttf-teamup">${L('⬆ 上傳目前場次到 LiveStock', '⬆ Upload this session to LiveStock')}</button>
+        <label class="field" style="flex-direction:row;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" id="ttf-teamsync"> <span>${L('開著 LiveStock 視窗時，每 30 秒自動同步新記錄', 'Auto-sync new rows every 30 s while the LiveStock window stays open')}</span></label>
+        <div class="btnrow"><button class="btn ghost" id="ttf-teamurl">${L('更改網址', 'Change URL')}</button><button class="btn ghost" id="ttf-teamoff">${L('鎖上', 'Lock')}</button></div>`;
+      $('ttf-teamsync').checked = !!state.teamSync;
+      $('ttf-teamsync').onchange = (ev) => { state.teamSync = ev.target.checked; saveState(); };
+      $('ttf-teamup').onclick = async () => teamUpload(await teamEntry(), $('ttf-livemsg'));
+      $('ttf-teamurl').onclick = () => { state.teamUrl = ''; saveState(); teamOrigin(); paint(); };
+      $('ttf-teamoff').onclick = () => { state.teamTok = ''; state.teamSync = false; saveState(); teamWin = null; paint(); paintLogs(); };
+    };
+    paint();
+  }
   async function paintLogs() {
     const box = $('ttf-loglist'); if (!box) return;
     if (!isPro()) { box.innerHTML = `<div class="meta">${proLock()}</div>`; return; }
@@ -3053,6 +3150,7 @@ function ttfillMain() {
       const row = document.createElement('div'); row.className = 'logrow';
       row.innerHTML = `<div class="grow"><b>${e.date.slice(4, 6)}/${e.date.slice(6)} · ${escapeHtml(e.session)}</b><div class="meta">${L(e.rows.length + ' 條', e.rows.length + ' rows')} · ${logFile(e)}</div></div><button class="btn dark">${L('⬇ 下載', '⬇ Download')}</button><button class="btn ghost" title="${L('刪除', 'Delete')}">🗑</button>`;
       const [dl, del] = row.querySelectorAll('button');
+      if (typeof teamRow === 'function') teamRow(row, e);
       dl.onclick = () => logSave(e, document);
       del.onclick = async () => { if (!confirm(L('刪除這個場次的記錄？', 'Delete this session\'s log?'))) return; logCache.delete(e.key); await logTx('readwrite', (st) => st.delete(e.key)); paintLogs(); };
       box.appendChild(row);
@@ -3957,6 +4055,7 @@ function ttfillMain() {
         if (on && bt.dataset.v === 'chat') paintLogs();
       };
     });
+    if (typeof teamInit === 'function') teamInit();
     $('ttf-logdl').onclick = async () => { const el = $('ttf-livemsg'); el.textContent = await logDownloadNow(document); el.className = 'msg'; };
     updFmtPrev();
     paintLogs(); if (!logTimer) logTimer = setInterval(() => { if ($('ttf-loglist') && $('ttf-loglist').offsetParent) paintLogs(); }, 10000);
