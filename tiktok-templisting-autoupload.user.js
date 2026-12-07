@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.34
+// @version      7.35
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -164,8 +164,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.34'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负"};
+  const VER = '7.35'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -2664,7 +2664,7 @@ function ttfillMain() {
       const li = w.querySelector('.flabel'), vi = w.querySelector('.inp');
       li.value = f.label != null ? f.label : (FLD_DEF()[f.id] || '');
       li.onchange = () => { f.label = li.value.trim() || FLD_DEF()[f.id] || L('自訂', 'Custom'); li.value = f.label; saveState(); paintEls(); };
-      if (f.id === 'session') { vi.id = 'ttf-pt'; vi.value = state.pt == null ? '' : state.pt; vi.placeholder = 'PT1'; vi.oninput = () => { state.pt = vi.value.trim(); saveState(); updFmtPrev(); }; }
+      if (f.id === 'session') { vi.id = 'ttf-pt'; vi.value = state.pt == null ? '' : state.pt; vi.placeholder = 'PT1'; vi.oninput = () => { state.pt = vi.value.trim(); detSes = null; saveState(); updFmtPrev(); }; }
       else if (f.id === 'date') { vi.id = 'ttf-date'; vi.value = dateVal; vi.placeholder = '1027'; vi.oninput = () => { dateVal = vi.value; updFmtPrev(); }; }
       else { vi.value = f.v || ''; vi.oninput = () => { f.v = vi.value; saveState(); updFmtPrev(); }; }
       w.querySelector('.fdel').onclick = () => { state.fields.splice(i, 1); for (let k = state.nameEls.length - 1; k >= 0; k--) if (state.nameEls[k] && state.nameEls[k].t === 'f' && state.nameEls[k].id === f.id) dropEl(k); saveState(); paintFields(); paintEls(); updFmtPrev(); };
@@ -2994,7 +2994,16 @@ function ttfillMain() {
     return new Promise((res) => { try { const tx = db.transaction('log', mode); const rq = fn(tx.objectStore('log')); tx.oncomplete = () => res(rq ? rq.result : true); tx.onerror = tx.onabort = () => res(null); } catch (e) { res(null); } });
   };
   const ymd = (t) => { const d = new Date(t); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
-  const logKey = (t) => ymd(t) + '|' + (ptLabel() || '-');
+  /* 場次以 listing 名稱結尾的「- PT4 - 1207」為準（小助手的「場次」欄位忘了改也不會記錯）；手動改場次欄位時以欄位為準 */
+  const SES_RE = /-\s*(PT\s*\d+)[A-Za-z]*\s*-\s*(\d{3,4})\s*$/i;
+  let detSes = null;
+  const detNote = (listing, t) => {
+    const m = SES_RE.exec(String(listing || '').trim()); if (!m) return;
+    const d = new Date(t || Date.now()); if (m[2].padStart(4, '0') !== String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0')) return;
+    if (!detSes || (t || 0) >= detSes.t) detSes = { pt: m[1].replace(/\s+/g, '').toUpperCase(), t: t || Date.now() };
+  };
+  const logPt = () => (detSes && Date.now() - detSes.t < 12 * 36e5 ? detSes.pt : ptLabel()) || '-';
+  const logKey = (t) => ymd(t) + '|' + logPt();
   async function logEntry(key, t) {
     let e = logCache.get(key); if (e) return e;
     e = await logTx('readonly', (st) => st.get(key));
@@ -3015,6 +3024,7 @@ function ttfillMain() {
   }
   function logFlush() { // 評論窗每秒呼叫：把新出現的評論 / 付款 / 得標寫進記錄（付費功能）
     if (!isPro()) return;
+    for (const w of feedWins) if (!w.lg && w.listing) detNote(w.listing, w.at); // 先從得標的 listing 認出場次，再寫評論
     for (const it of feed.items.slice(-300)) { if (it.lg) continue; it.lg = 1; logPending.push({ t: it.t, k: it.kind, n: it.name, m: it.msg, no: it.no || '', h: it.host ? 1 : 0, wr: !!it.wire }); }
     for (const w of feedWins) { if (w.lg) continue; w.lg = 1; logPending.push({ t: w.at, k: 'w', n: w.winner, m: (w.listing || '') + (w.price ? '  ' + w.price : ''), no: w.no, h: 0, wr: false }); }
     if (logPending.length) logPump();
@@ -3161,10 +3171,17 @@ function ttfillMain() {
     box.innerHTML = list.length ? '' : `<div class="meta">${L('還沒有記錄。直播時評論、付款、得標會自動按「日期 + 場次」保存。', 'Nothing yet. During a LIVE, comments, payments and wins are saved automatically by date + session.')}</div>`;
     for (const e of list) {
       const row = document.createElement('div'); row.className = 'logrow';
-      row.innerHTML = `<div class="grow"><b>${e.date.slice(4, 6)}/${e.date.slice(6)} · ${escapeHtml(e.session)}</b><div class="meta">${L(e.rows.length + ' 條', e.rows.length + ' rows')} · ${logFile(e)}</div></div><button class="btn dark">${L('⬇ 下載', '⬇ Download')}</button><button class="btn ghost" title="${L('刪除', 'Delete')}">🗑</button>`;
-      const [dl, del] = row.querySelectorAll('button');
+      row.innerHTML = `<div class="grow"><b>${e.date.slice(4, 6)}/${e.date.slice(6)} · ${escapeHtml(e.session)}</b><div class="meta">${L(e.rows.length + ' 條', e.rows.length + ' rows')} · ${logFile(e)}</div></div><button class="btn dark">${L('⬇ 下載', '⬇ Download')}</button><button class="btn ghost" title="${L('刪除', 'Delete')}">🗑</button><button class="btn ghost" title="${L('改場次', 'Change session')}">✎</button>`;
+      const [dl, del, ren] = row.querySelectorAll('button');
       if (typeof teamRow === 'function') teamRow(row, e);
       dl.onclick = () => logSave(e, document);
+      ren.onclick = async () => {
+        const nv = (prompt(L('這份記錄屬於哪個場次？（例如 PT4）', 'Which session does this log belong to? (e.g. PT4)'), e.session) || '').trim();
+        if (!nv || nv === e.session) return;
+        const nk = e.date + '|' + nv, tgt = await logEntry(nk, e.at); // 已經有同名記錄就合併
+        tgt.rows = tgt.rows.concat(e.rows).sort((a, b) => a[0] - b[0]); tgt.at = Date.now();
+        logCache.delete(e.key); await logTx('readwrite', (st) => { st.delete(e.key); return st.put(tgt); }); paintLogs();
+      };
       del.onclick = async () => { if (!confirm(L('刪除這個場次的記錄？', 'Delete this session\'s log?'))) return; logCache.delete(e.key); await logTx('readwrite', (st) => st.delete(e.key)); paintLogs(); };
       box.appendChild(row);
     }
