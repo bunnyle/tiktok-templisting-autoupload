@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.35
+// @version      7.36
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -164,8 +164,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.35'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属"};
+  const VER = '7.36'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -3197,11 +3197,12 @@ function ttfillMain() {
   function feedStatus0() {
     const w = feed.win; if (!w || w.closed) return;
     const el = w.document.getElementById('stat'); if (!el) return;
-    const comments = wireAlive() ? null : (chatLists() || {}).comments;
+    const comments = chatWire() ? null : (chatLists() || {}).comments;
     let msg = '', cls = 'stat';
-    if (document.hidden && !wireAlive()) { cls += ' warn'; msg = L('⚠ TikTok 分頁被遮住、最小化或切到別的分頁 — Chrome 會暫停 TikTok 更新留言。請讓 TikTok 視窗露出一部分。', '⚠ The TikTok tab is covered, minimised or in the background — Chrome pauses TikTok’s comment updates. Keep part of the TikTok window visible.'); }
-    else if (!comments && !wireAlive()) { cls += ' warn'; msg = L('⚠ 找不到評論區（TikTok 頁面是否在直播控制台？）', '⚠ Comment area not found (is the TikTok page on the LIVE console?)'); }
+    if (document.hidden && !chatWire()) { cls += ' warn'; msg = L('⚠ TikTok 分頁被遮住、最小化或切到別的分頁 — Chrome 會暫停 TikTok 更新留言。請讓 TikTok 視窗露出一部分。', '⚠ The TikTok tab is covered, minimised or in the background — Chrome pauses TikTok’s comment updates. Keep part of the TikTok window visible.'); }
+    else if (!comments && !chatWire()) { cls += ' warn'; msg = L('⚠ 找不到評論區（TikTok 頁面是否在直播控制台？）', '⚠ Comment area not found (is the TikTok page on the LIVE console?)'); }
     else if (tickErr.feed) { cls += ' warn'; msg = '⚠ ' + tickErr.feed; }
+    else if (feed.src !== 'wire' && wire.frames > 0 && wireAlive()) { cls += ' warn'; msg = L('⚠ 這台電腦的直接讀取收不到留言，已改看畫面讀取（TikTok 聊天區請保持在最新、不要被遮住）', '⚠ Direct feed has no comments on this computer — reading the screen instead (keep TikTok’s chat at the latest and uncovered)'); }
     else if (feed.src !== 'wire' && wire.frames > 0) { cls += ' warn'; msg = L(`⚠ 直接讀取在 ${hhmmss(wire.lastFrame)} 中斷，現在改看畫面（TikTok 聊天區請保持在最新、不要被遮住）`, `⚠ Direct feed dropped at ${hhmmss(wire.lastFrame)} — reading the screen now (keep TikTok’s chat at the latest and uncovered)`) + ' · ' + hhmmss(Date.now()); }
     else cls += ' ok';
     el.className = cls; el.textContent = msg;
@@ -3262,7 +3263,7 @@ function ttfillMain() {
   // 收集評論 / 付款 / 得標（不需要評論窗）。評論窗沒開時由背景計時器呼叫，所以記錄不用開窗也會存
   function feedCollect() {
     const now = Date.now();
-    const domDue = feed.first || !wireAlive() || now - (feed.domAt || 0) >= (document.hidden ? 15000 : 10000); // 直接讀取正常時，每 10 秒才掃一次畫面（頁面在背景 15 秒）
+    const domDue = feed.first || !chatWire() || now - (feed.domAt || 0) >= (document.hidden ? 15000 : 10000); // 直接讀取正常時，每 10 秒才掃一次畫面（頁面在背景 15 秒）
     if (domDue) feed.domAt = now;
     const card = domDue ? readAuctionCard() : null;
     if (card && card.status === 'won' && card.who && !feedWins.some((o) => o.no === card.no && strictKey(o.winner) === strictKey(card.who))) feedWins.push({ no: card.no, winner: card.who, price: card.price, listing: card.listing, at: feed.first ? now - 180000 : now, src: 'card' });
@@ -3285,7 +3286,7 @@ function ttfillMain() {
       feed.items.push({ kind: 'f', name: cleanName(f.name), msg: '#' + f.no + (f.price ? '  ' + f.price : ''), no: f.no, t: f.t, sig: 'f|' + f.seq }); added++;
     }
     const annTexts = (ann.hist || []).filter((h) => now - h.t < 10 * 60000).map((h) => h.text.trim());
-    const useWire = wireAlive();
+    const useWire = chatWire();
     feed.src = useWire ? 'wire' : 'dom';
     if (feed.wireSeq == null) feed.wireSeq = 0; // 評論窗打開前收到的留言也補進來
     if (useWire) {
@@ -3652,7 +3653,7 @@ function ttfillMain() {
     try { feedSetup(w); } catch (e) { LOG('feed setup fail', e); feed.win = null; try { w.close(); } catch (er) { /* 空 */ } return 'blocked'; }
     feedTick();
     feedRender(null, 0, true);
-    feed.obs = new MutationObserver(() => { if (wireAlive()) return; if (!feed.timer) feed.timer = setTimeout(() => { feed.timer = null; feedTick(); }, 400); });
+    feed.obs = new MutationObserver(() => { if (chatWire()) return; if (!feed.timer) feed.timer = setTimeout(() => { feed.timer = null; feedTick(); }, 400); });
     feed.obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     if (feed.stopIv) feed.stopIv();
     feed.stopIv = bgInterval(feedTick, 1000, 'feed');
@@ -3794,7 +3795,7 @@ function ttfillMain() {
     timed('wire', () => wireFrame2(resp, recvT));
   }
   function wireFrame2(resp, recvT) {
-    wire.frames++; wire.lastFrame = recvT;
+    wire.frames++; wire.lastFrame = recvT; if (!wire.firstFrame) wire.firstFrame = recvT;
     const before = wire.seq + wire.endSeq + wire.paidSeq + wire.failSeq;
     for (const m of resp) {
       if (m.f !== 1 || !m.b) continue;
@@ -3847,6 +3848,9 @@ function ttfillMain() {
   }
   // 這條連線最近有資料 = 可以信它（留言少的時候也會一直有進房 / 點讚等訊息）
   const wireAlive = () => wire.frames > 0 && Date.now() - wire.lastFrame < 45000;
+  /* 有連線資料，但在部分電腦上「留言」解不出來（一條都沒有）：這時留言不能信網路資料，要改看畫面。
+     連線後 60 秒內先給它機會；只要解出過一條留言就當它正常（直播間沒人說話也是正常的） */
+  const chatWire = () => wireAlive() && (wire.all.length > 0 || Date.now() - (wire.firstFrame || 0) < 60000);
   wire.onNew = () => { if (live.on) liveTick(); if (feed.win && !feed.win.closed) feedTick(); };
   if (window.__ttNet) {
     // 面板載入之前已經收到的（連線時補發的最近留言）先補讀，之後即時處理
@@ -3885,7 +3889,7 @@ function ttfillMain() {
     out.push('TikTok Live 小助手 · 網路診斷 · v' + VER + ' · ' + new Date().toISOString());
     if (!NET) { out.push('沒有網路記錄（腳本太晚載入）：請重新整理 TikTok 頁面再試'); return out.join('\n'); }
     out.push(`recording for ${Math.round((Date.now() - NET.t0) / 1000)}s · buffered ${NET.buf.length} msgs / ${Math.round(NET.bytes / 1024)} KB`);
-    out.push(`wire: frames=${wire.frames} bad=${wire.bad} chat=${wire.all.length} alive=${wireAlive()} lastFrame=${wire.lastFrame ? hhmmss(wire.lastFrame) : '-'}`);
+    out.push(`wire: frames=${wire.frames} bad=${wire.bad} chat=${wire.all.length} alive=${wireAlive()} chatWire=${chatWire()} lastFrame=${wire.lastFrame ? hhmmss(wire.lastFrame) : '-'}`);
     out.push('wire methods: ' + JSON.stringify(wire.methods));
     out.push('wire kinds: ' + JSON.stringify(wire.kinds));
     out.push('wire ends: ' + JSON.stringify(wire.ends.slice(-6).map((e) => [hhmmss(e.t), e.no || '?', e.winner, e.price, e.listing || ''])));
