@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.47
+// @version      7.48
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -164,8 +164,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.47'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩"};
+  const VER = '7.48'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -631,7 +631,7 @@ function ttfillMain() {
     if (!t.includes(T.slice(0, 40))) return false;
     return target === 'None of the above' || !t.includes('none of the above');
   }
-  const FORM_LABEL = { name: ['商品名稱', 'Product name'], cat: ['類目', 'Category'], weight: ['重量', 'Weight'], l: ['長', 'Length'], w: ['寬', 'Width'], h: ['高', 'Height'], qty: ['數量', 'Quantity'], comp: ['電池/合規選項', 'Battery/compliance'], img: ['圖片', 'Image'] };
+  const FORM_LABEL = { name: ['商品名稱', 'Product name'], cat: ['類目', 'Category'], weight: ['重量', 'Weight'], l: ['長', 'Length'], w: ['寬', 'Width'], h: ['高', 'Height'], qty: ['數量', 'Quantity'], bid: ['起拍價', 'Starting bid'], dur: ['時長', 'Duration'], wh: ['倉庫', 'Warehouse'], comp: ['電池/合規選項', 'Battery/compliance'], img: ['圖片', 'Image'] };
   // TikTok 的名稱框會自動刪掉中文字，所以核對時兩邊都先去掉中日韓文字再比
   const normNm = (s) => norm((s || '').replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/g, ''));
   let badNameSeen = '', badNameWant = '';   // 名字核對失敗時，記下輸入框實際的內容，方便查原因
@@ -650,8 +650,8 @@ function ttfillMain() {
       const byPh = (re) => ins.find((i) => re.test(i.placeholder || '') || re.test(i.getAttribute('aria-label') || ''));
       const dim = { l: byPh(/length|長|长/i) || ins[0], w: byPh(/width|寬|宽/i) || ins[1], h: byPh(/height|高/i) || ins[2] };
       for (const k of ['l', 'w', 'h']) if (!dim[k] || !numSame(dim[k].value, row[k])) bad.push(k);
-      if (row.qty) { const qb = fieldBox(dd, 'Quantity'), qi = qb && textInputs(qb)[0]; if (!qi || !numSame(qi.value, row.qty)) bad.push('qty'); }
     }
+    if (row.qty) { const qb = fieldBox(dd, 'Quantity'), qi = qb && textInputs(qb)[0]; if (!qi || !numSame(qi.value, row.qty)) bad.push('qty'); }
     if (!complianceOk(dd, row.battery ? BATTERY_OPT : 'None of the above')) bad.push('comp');
     if (row.img) {
       const m = (dd.innerText || '').match(/Image\s*\(\s*(\d+)\s*\/\s*(\d+)\s*\)/i);
@@ -695,6 +695,29 @@ function ttfillMain() {
     return zh ? `（名稱輸入框現在是 ${q(badNameSeen)}，應該是 ${q(badNameWant)}）` : ` (name box shows ${q(badNameSeen)}, expected ${q(badNameWant)})`;
   };
   const badMsg = (bad) => [L('填完後核對發現資料不完整：' + bad.map((k) => FORM_LABEL[k][0]).join('、') + nameNote(bad, true), 'Post-fill check failed: ' + bad.map((k) => FORM_LABEL[k][1]).join(', ') + nameNote(bad, false))];
+
+  // 拍賣設定（起拍價、時長、倉庫）腳本不去改，但提交前要確認它們有值、不是 0
+  function readAuction(dd) {
+    const val = (lab) => { const b = fieldBox(dd, lab); if (!b) return ''; const i = textInputs(b)[0]; return ((i && i.value) || b.innerText || '').replace(new RegExp('^\\s*\\*?\\s*' + lab, 'i'), '').replace(/[*$\s]+/g, ' ').replace(/^[^0-9A-Za-z]+/, '').trim(); };
+    return { bid: val('Starting bid'), dur: val('Duration'), wh: val('Warehouse') };
+  }
+  function checkAuction(dd) {
+    const a = readAuction(dd), bad = [];
+    // 只有起拍價（是輸入框，讀得準）空白或 0 才擋；時長、倉庫是下拉，只顯示給你看，讀不到顯示「?」不擋
+    if (!a.bid || !(parseFloat(a.bid.replace(/[^0-9.]/g, '')) > 0)) bad.push('bid');
+    a.dur = a.dur || '?'; a.wh = a.wh || '?';
+    return { a, bad };
+  }
+  // 按 Submit 前的最後一道核對：整張表單重新讀一遍（名稱、類目、重量、尺寸、數量、電池選項、圖片、起拍價、時長、倉庫）
+  async function finalGate(dlg, row) {
+    const dd = () => getDialog() || dlg, want = row._catView || '';
+    let bad = checkForm(dd(), row, want).concat(checkAuction(dd()).bad);
+    if (bad.length) {
+      await fixForm(dlg, row, bad.filter((k) => !['cat', 'bid', 'dur', 'wh'].includes(k))); await sleep(900);
+      bad = checkForm(dd(), row, want).concat(checkAuction(dd()).bad);
+    }
+    return { bad, a: checkAuction(dd()).a };
+  }
 
   async function fillRow(row) {
     const dlg = await openDialog();
@@ -1501,6 +1524,13 @@ function ttfillMain() {
         row.catMissing ? L(`⚠️ ${row.catNote}，請手動選類目後按 Submit。之後在商品庫補上類目就不用每次手動選。`, `⚠️ ${row.catNote} — pick the category manually, then press Submit. Add the category in the Library to skip this next time.`)
                        : L(`⚠️ 類目沒有完全對上，選了最接近的「${row.catNote}」，請確認後手動按 Submit`, `⚠️ No exact category match — picked the closest: “${row.catNote}”. Check it, then press Submit manually.`));
     }
+    { const g = await finalGate(getDialog() || dlg, row);
+      if (g.bad.length) {
+        return skip('❌ ' + badMsg(g.bad)[0], L('⚠️ 提交前最後核對沒通過，沒有按 Submit：', '⚠️ Final check before Submit failed — not submitting: ') + badMsg(g.bad)[0] + L('。改好後手動按 Submit', '. Fix it, then press Submit manually'), 'err');
+      }
+      LOG('最後核對通過', g.a);
+      setMsg(L(`✓ 提交前最後核對通過：數量 ${row.qty}${row.qtyDef ? '（預設）' : ''} · 起拍價 ${g.a.bid} · 時長 ${g.a.dur} · 倉庫 ${g.a.wh}`, `✓ Final check passed: qty ${row.qty}${row.qtyDef ? ' (default)' : ''} · start bid ${g.a.bid} · duration ${g.a.dur} · warehouse ${g.a.wh}`), 'ok');
+      await sleep(700); }
     row.status = '已填好'; saveState(); render();
     if (!submit) {
       setMsg(L('已填好，請檢查後按 Submit', 'Filled — check it, then press Submit'));
