@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.50
+// @version      7.51
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -164,7 +164,7 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.50'; // 要和上面的 @version 一致
+  const VER = '7.51'; // 要和上面的 @version 一致
   const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
@@ -1445,6 +1445,7 @@ function ttfillMain() {
   }
   // 背景監看：你手動按 Submit 後，自動標記成功並跳到下一個
   function watchLater(row, okMsg) {
+    armReview();   // 你手動按 Submit 的也要監看審核結果
     watchSubmit(row, 15 * 60 * 1000).then((r) => { if (r === 'ok') setMsg(okMsg || L('已提交', 'Submitted'), 'ok'); });
   }
 
@@ -1552,7 +1553,7 @@ function ttfillMain() {
       if (!btn) return skip('❌ ' + L('找不到 Submit 按鈕', 'Can\'t find the Submit button'), L('出錯：找不到 Submit 按鈕', 'Error: can\'t find the Submit button'), 'err');
       const errBefore = (errNow() || []).join('|');
       await sleep(400);
-      realClick(btn);
+      armReview(); realClick(btn);
       setMsg(L('已按 Submit，等待結果…', 'Submit pressed, waiting for the result…'));
       const early = await waitFor(() => (!getDialog() ? 'closed' : ((errNow() || []).join('|') !== errBefore && errNow()) ? 'invalid' : null), 45000, 300);
       if (early === 'closed') { r = await watchSubmit(row, 3000); break; }
@@ -4215,23 +4216,28 @@ function ttfillMain() {
   function beep() {
     try { const ac = new (window.AudioContext || window.webkitAudioContext)(), o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g); g.connect(ac.destination); o.start(); setTimeout(() => { o.stop(); ac.close(); }, 450); } catch (e) { /* 瀏覽器不讓出聲就算了 */ }
   }
+  // 只在「提交後 5 分鐘內」才掃描（平常完全不跑），而且只掃文字節點，不遍歷整頁元素，省記憶體和 CPU
+  let reviewUntil = 0, reviewTimer = null;
   function scanReview() {
-    if (!/live|auction|temporary/i.test(document.body ? document.body.innerText.slice(0, 20000) : '')) return;
     const found = [];
-    for (const h of findByText(document.body, 'Review failed', { exact: false })) {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.nodeValue || n.nodeValue.indexOf('Review failed') < 0) continue;
+      const h = n.parentElement;
+      if (!h || h.closest('#ttfill-panel, #ttf-review-alert')) continue;
       let card = h, name = '';
       for (let i = 0; i < 8 && card && card.parentElement && card !== document.body; i++, card = card.parentElement) {
-        const m = (card.innerText || '').match(/^\s*#\d+\s+(.+)$/m);
-        if (m && /Starting/i.test(card.innerText || '')) { name = m[1].trim(); break; }
+        const t = card.innerText || '';
+        const m = t.match(/^\s*#\d+\s+(.+)$/m);
+        if (m && /Starting/i.test(t)) { name = m[1].trim(); break; }
       }
       found.push(name || L('（找不到名稱，請看 LIVE 清單）', '(name not found — check the LIVE list)'));
     }
     const fresh = [...new Set(found)].filter((n) => !reviewSeen.has(n));
     fresh.forEach((n) => reviewSeen.add(n));
-    if (!reviewBase) { reviewBase = true; return; }   // 第一次掃描：頁面上本來就有的失敗項目不提醒，只提醒之後新出現的
+    if (!reviewBase) { reviewBase = true; return; }   // 剛開始監看時頁面上本來就有的失敗項目不提醒，只提醒之後新出現的
     if (!fresh.length) return;
     LOG('審核失敗', fresh);
-    // 順便把清單裡對應的商品標成出錯
     for (const n of fresh) {
       const r = state.rows.find((x) => normNm(x.name) === normNm(n));
       if (r) r.status = '❌ ' + L('TikTok 審核沒通過（Review failed），到 LIVE 清單按 Edit and submit again', 'TikTok review failed — press “Edit and submit again” in the LIVE list');
@@ -4239,7 +4245,17 @@ function ttfillMain() {
     try { saveState(); render(); } catch (e) { /* 空 */ }
     reviewBanner(fresh); beep();
   }
-  setInterval(() => { try { scanReview(); } catch (e) { /* 空 */ } }, 2500);
+  // 提交時呼叫：開始（或延長）5 分鐘的審核監看；5 分鐘後計時器自己停掉
+  function armReview() {
+    reviewUntil = Date.now() + 5 * 60e3;
+    if (reviewTimer) return;
+    reviewBase = false; reviewSeen.clear();
+    try { scanReview(); } catch (e) { /* 空 */ }   // 先掃一次當基準：把已經存在的失敗項目記下來，不算新的
+    reviewTimer = setInterval(() => {
+      if (Date.now() > reviewUntil) { clearInterval(reviewTimer); reviewTimer = null; return; }
+      try { scanReview(); } catch (e) { /* 空 */ }
+    }, 4000);
+  }
 
   setInterval(updTick, 30 * 60e3);
   function paintLic() {
