@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.54
+// @version      7.55
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -174,8 +174,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.54'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿"};
+  const VER = '7.55'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -2466,7 +2466,10 @@ function ttfillMain() {
     .ac b{color:var(--accent);font-weight:650}
     .ac .path{color:var(--muted)}
     .ac .none{color:var(--muted);cursor:default}
-    .list.tall{max-height:300px}
+    .list.tall{max-height:clamp(120px,34vh,300px)}
+    .stick{position:sticky;bottom:-14px;z-index:3;margin:0 -14px -14px;padding:8px 14px 12px;background:#f8f8fa;border-top:.5px solid var(--line)}
+    .stick .btn{margin:0}
+    .syncf{border-top:.5px solid var(--line);padding:8px 0;font-size:12px}.syncf b{display:block;font-weight:600}
     .search{height:30px;margin-bottom:6px;background:var(--soft);border-color:transparent}
     .search:focus{background:#fff}
     .grid3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:6px;margin-top:6px}
@@ -2593,7 +2596,7 @@ function ttfillMain() {
         <div class="sec">${L('商品', 'Products')} <span class="grow" id="ttf-selcount"></span><button class="link" id="ttf-all">${L('全選', 'All')}</button><button class="link" id="ttf-none">${L('清空', 'None')}</button></div>
         <input class="inp search" type="text" id="ttf-q" placeholder="${L('搜尋商品…', 'Search products…')}">
         <div class="list tall" id="ttf-pick"></div>
-        <button class="btn primary block big" id="ttf-gen">${L('生成上架清單 →', 'Create upload list →')}</button>
+        <div class="stick"><button class="btn primary block big" id="ttf-gen">${L('生成上架清單 →', 'Create upload list →')}</button></div>
       </div>
 
       <div id="view-run" class="hide">
@@ -2681,6 +2684,12 @@ function ttfillMain() {
         </div>
         <div class="hint">${L('一個檔案包含商品、圖片、類目庫和設定。在另一台電腦按「匯入商品庫」選這個檔案；已有的商品會更新、圖片和類目已有的會跳過，不會重複。', 'One file with products, images, categories and settings. On another computer press “Import library” and pick it; existing products are updated and existing images/categories skipped — nothing is duplicated.')}</div>
         <div class="msg" id="ttf-bkmsg"></div>
+      </div>
+      <div class="catcard hide" id="ttf-syncbox">
+        <div class="top"><div class="grow"><div class="nm">${L('商品庫同步（資料庫）', 'Library sync (database)')}</div><div class="meta" style="white-space:normal">${L('一樣的不動，只補上缺少的商品和圖片，兩邊都補。內容不同的會列出來讓你選。', 'Identical products are left alone; missing products and images are added on both sides. Differences are listed for you to decide.')}</div></div></div>
+        <div class="btnrow"><button class="btn dark" id="ttf-sync">${L('🔄 同步商品庫', '🔄 Sync library')}</button></div>
+        <div class="msg" id="ttf-syncmsg"></div>
+        <div id="ttf-syncdiff"></div>
       </div>
       <div class="catcard">
         <div class="top"><div class="grow"><div class="nm">${L('TikTok 類目庫', 'TikTok category list')}</div><div class="meta" id="ttf-catinfo"></div></div></div>
@@ -3036,6 +3045,7 @@ function ttfillMain() {
         d.querySelector('[data-a=save]').onclick = () => {
           const v = readForm(d);
           if (typeof v === 'string') { d.querySelector('.err').textContent = v; return; }
+          if (libKey(it.name) !== libKey(v.name)) libGone(it.name); // 改了名：舊名字不要再從資料庫補回來
           Object.assign(it, v);
           editing = null; saveState(); renderLib();
           alertMsg(L('已保存', 'Saved'));
@@ -3071,7 +3081,7 @@ function ttfillMain() {
         };
         const del = d.querySelector('[data-a=del]');
         del.onclick = () => {
-          if (del.classList.contains('confirm')) { state.lib.splice(k, 1); saveState(); renderLib(); }
+          if (del.classList.contains('confirm')) { state.lib.splice(k, 1); libGone(it.name); saveState(); renderLib(); }
           else { del.classList.add('confirm'); del.textContent = L('確認刪除', 'Confirm'); setTimeout(() => { del.classList.remove('confirm'); del.textContent = L('刪除', 'Delete'); }, 3000); }
         };
         d.querySelector('[data-a=up]').onclick = () => { if (k > 0) { [state.lib[k - 1], state.lib[k]] = [state.lib[k], state.lib[k - 1]]; saveState(); renderLib(); } };
@@ -3325,12 +3335,139 @@ function ttfillMain() {
     b.onclick = () => teamUpload(e, $('ttf-livemsg'));
     row.insertBefore(b, row.querySelectorAll('button')[1] || null);
   }
+
+  /* ===== 商品庫同步（內部功能，經 LiveStock 網頁存進資料庫）=====
+     規則：同名而且內容一樣 → 不動；一邊沒有 → 補上；同名但沒圖片 → 補圖片；同名但內容不同 → 不自動改，列出來讓人選。
+     永遠不會自動刪除。這台刪掉的商品會記住，不會被補回來。圖片用內容的指紋（SHA-256）比對，同一張只存一次。 */
+  const libKey = (name) => norm(baseName(String(name || '')));
+  function libGone(name) { const k = libKey(name); if (k) state.libGone = [...new Set([...(state.libGone || []), k])].slice(-500); }
+  const LIB_F = ['cat', 'qty', 'weight', 'h', 'w', 'l', 'battery'];
+  const LIB_N = () => ({ cat: L('類目', 'Category'), qty: L('數量', 'Qty'), weight: L('重量', 'Weight'), h: 'H', w: 'W', l: 'L', battery: L('電池', 'Battery'), img: L('圖片', 'Image') });
+  const libVal = (f, v) => (f === 'battery' ? !!v : f === 'cat' ? norm(v) : v == null || String(v).trim() === '' ? '' : Number.isFinite(+v) ? +v : String(v).trim());
+  const libShow = (f, v) => (f === 'battery' ? (v ? L('有', 'Yes') : L('沒有', 'No')) : f === 'cat' ? (lastSeg(v) || '—') : String(v || '—'));
+  const hexOf = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  function syncPlan(local, remote, gone) { // local / remote：Map(key → {name, …, sha})
+    const p = { same: 0, up: [], down: [], fillUp: [], fillDown: [], diff: [], gone: 0 };
+    for (const [k, a] of local) {
+      const b = remote.get(k);
+      if (!b) { p.up.push(k); continue; }
+      const d = LIB_F.filter((f) => libVal(f, a[f]) !== libVal(f, b[f]));
+      if (a.sha && !b.sha) p.fillUp.push(k); else if (!a.sha && b.sha) p.fillDown.push(k); else if (a.sha !== b.sha) d.push('img');
+      if (d.length) p.diff.push({ k, f: d }); else if ((a.sha || '') === (b.sha || '')) p.same++;
+    }
+    for (const k of remote.keys()) if (!local.has(k)) { if (gone.has(k)) p.gone++; else p.down.push(k); }
+    return p;
+  }
+  let syncBusy = false;
+  function libLink(origin, say) { // 打開 LiveStock 並等它準備好；回傳 ask(type, data)
+    const w = window.open(origin + '/#ttf-sync', 'ttf_livestock');
+    if (!w) throw new Error(L('瀏覽器擋了彈出視窗，請允許後再按一次', 'Popup blocked — allow popups and try again'));
+    say(L('連接 LiveStock…（如果它要登入，請先登入）', 'Connecting to LiveStock… (log in there if asked)'));
+    const wait = new Map(); let ready, bad;
+    const on = (ev) => {
+      if (ev.origin !== origin || !ev.data) return;
+      if (ev.data.type === 'ttf-ready') { if (ev.data.lib) ready(); else bad(new Error(L('LiveStock 版本太舊，請先更新到 2026.12.28-5 再同步', 'LiveStock is too old — update it to 2026.12.28-5 first'))); }
+      else if (ev.data.type === 'ttf-lib-re' && wait.has(ev.data.rid)) { const h = wait.get(ev.data.rid); wait.delete(ev.data.rid); if (ev.data.ok) h.ok(ev.data); else h.no(new Error(ev.data.err || 'error')); }
+    };
+    window.addEventListener('message', on);
+    let iv; const close = () => { clearInterval(iv); window.removeEventListener('message', on); };
+    const up = new Promise((ok, no) => {
+      ready = ok; bad = no; let n = 0;
+      const tick = () => { if (w.closed) return no(new Error(L('LiveStock 視窗被關掉了', 'The LiveStock window was closed'))); if (++n > 150) return no(new Error(L('等太久了，LiveStock 沒有回應（有登入嗎？網址對嗎？）', 'Timed out — no response from LiveStock (logged in? correct URL?)'))); try { w.postMessage({ type: 'ttf-hello' }, origin); } catch (x) { /* ignore */ } };
+      iv = setInterval(tick, 600);
+    }).finally(() => clearInterval(iv));
+    const ask = (op, data) => new Promise((ok, no) => {
+      const rid = uid() + uid(), t = setTimeout(() => { wait.delete(rid); no(new Error(L('LiveStock 沒有回應，可能斷線了。再按一次會接著補', 'LiveStock did not respond — press again to continue'))); }, 90000);
+      wait.set(rid, { ok: (d) => { clearTimeout(t); ok(d); }, no: (e) => { clearTimeout(t); no(e); } });
+      try { w.postMessage({ type: 'ttf-lib', op, rid, ...data }, origin); } catch (e) { clearTimeout(t); wait.delete(rid); no(e); }
+    });
+    return { up, ask, close };
+  }
+  async function libLocal() { // 這台的商品＋圖片指紋
+    const m = new Map(), shaOf = new Map(), idOf = new Map();
+    for (const im of state.imgs) { const b = await imgGet(im.id).catch(() => null); if (!b) continue; const h = hexOf(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); shaOf.set(im.id, h); if (!idOf.has(h)) idOf.set(h, im.id); }
+    for (const it of state.lib) { const k = libKey(it.name); if (k && !m.has(k)) m.set(k, { it, name: it.name, ...Object.fromEntries(LIB_F.map((f) => [f, it[f]])), sha: shaOf.get(it.img) || '' }); }
+    return { m, idOf };
+  }
+  // pick：null = 正常同步；{ side:'mine'|'db', keys:[…] } = 對「內容不同」的商品做選擇
+  async function libSync(pick) {
+    const say = (t, c) => { const el = $('ttf-syncmsg'); if (el) { el.textContent = t; el.className = 'msg ' + (c || 'warn'); } };
+    if (syncBusy) return;
+    if (busy) return say(L('正在上架，等上架完再同步', 'Uploading listings — sync after it finishes'));
+    if (editing) return say(L('先保存或取消正在編輯的商品', 'Save or cancel the product you are editing first'));
+    if (!teamOn()) return;
+    const origin = teamOrigin(); if (!origin) return say(L('已取消', 'Cancelled'));
+    syncBusy = true; let lk; const btn = $('ttf-sync'); if (btn) btn.disabled = true;
+    const done = { up: 0, down: 0, iu: 0, id: 0 };
+    try {
+      lk = libLink(origin, say); await lk.up;
+      say(L('比對中…', 'Comparing…'));
+      const { m: mine, idOf } = await libLocal();
+      const remote = new Map(Object.entries((await lk.ask('get', {})).items || {}).map(([, v]) => [libKey(v.name), v]));
+      const p = syncPlan(mine, remote, new Set(state.libGone || []));
+      const pk = new Set(pick ? pick.keys : []), chosen = p.diff.filter((d) => pk.has(d.k));
+      const sent = new Set([...remote.values()].map((v) => v.sha).filter(Boolean));
+      const sendImg = async (sha) => {
+        if (!sha || sent.has(sha)) return;
+        const im = state.imgs.find((x) => x.id === idOf.get(sha)) || {}, b = await imgGet(idOf.get(sha));
+        const u = await blobToDataURL(b); say(L(`上傳圖片… ${++done.iu}`, `Uploading images… ${done.iu}`));
+        await lk.ask('img-put', { sha, mime: b.type || 'image/jpeg', data: u.slice(u.indexOf(',') + 1), w: im.w || 0, h: im.h || 0, name: String(im.name || '').slice(0, 80) }); sent.add(sha);
+      };
+      const takeImg = async (sha) => {
+        if (!sha) return ''; if (idOf.has(sha)) return idOf.get(sha);
+        say(L(`下載圖片… ${++done.id}`, `Downloading images… ${done.id}`));
+        const g = await lk.ask('img-get', { sha }), blob = await dataURLToBlob(`data:${g.mime};base64,${g.data}`);
+        if (hexOf(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())) !== sha) throw new Error(L('圖片下載不完整，請再同步一次', 'Image download was incomplete — sync again'));
+        const id = 'img' + uid(); await imgPut(id, blob); state.imgs.push({ id, name: g.name || 'image.jpg', w: g.w, h: g.h }); idOf.set(sha, id); saveState(); return id;
+      };
+      const pack = (a) => ({ name: a.name, ...Object.fromEntries(LIB_F.map((f) => [f, f === 'battery' ? !!a[f] : String(a[f] == null ? '' : a[f])])), sha: a.sha || '' });
+      // 1) 這台有、資料庫沒有 → 上傳（先圖片後商品，所以資料庫裡的商品一定有圖）
+      const add = [], set = [];
+      for (const k of p.up) { await sendImg(mine.get(k).sha); add.push(pack(mine.get(k))); }
+      for (const k of p.fillUp) { await sendImg(mine.get(k).sha); set.push({ ...pack(remote.get(k)), sha: mine.get(k).sha }); }
+      if (pick && pick.side === 'mine') for (const d of chosen) { const a = mine.get(d.k); await sendImg(a.sha); set.push({ ...pack(a), sha: a.sha || remote.get(d.k).sha || '' }); }
+      if (add.length || set.length) { say(L('寫入資料庫…', 'Saving to the database…')); done.up = (await lk.ask('put', { add, set })).added || 0; }
+      // 2) 資料庫有、這台沒有 → 加到這台（逐個存，中斷了再按會接著補）
+      for (const k of p.down) {
+        const v = remote.get(k), id = await takeImg(v.sha);
+        if (state.lib.some((x) => libKey(x.name) === k)) continue;
+        const it = { id: uid(), sel: false, name: v.name }; for (const f of LIB_F) it[f] = v[f]; if (id) it.img = id;
+        state.lib.push(it); done.down++; saveState();
+      }
+      for (const k of p.fillDown) { const it = mine.get(k).it, id = await takeImg(remote.get(k).sha); it.img = id; saveState(); }
+      if (pick && pick.side === 'db') for (const d of chosen) { const it = mine.get(d.k).it, v = remote.get(d.k), id = await takeImg(v.sha); for (const f of LIB_F) it[f] = v[f]; if (id) it.img = id; saveState(); }
+      try { localStorage.setItem('ttf_libv', String(Date.now())); } catch (e) { /* 空 */ } // 通知其他直播間分頁重讀商品庫
+      renderLib();
+      const left = p.diff.filter((d) => !pk.has(d.k)), fi = p.fillUp.length + p.fillDown.length;
+      say(L(`同步完成：這台新增 ${done.down} 個，資料庫新增 ${done.up} 個，補圖片 ${fi} 個，一樣不用動 ${p.same} 個${chosen.length ? `，已按你的選擇更新 ${chosen.length} 個` : ''}${left.length ? `。有 ${left.length} 個內容不同，請在下面選` : ''}${p.gone ? `。${p.gone} 個在這台刪過，沒有補回` : ''}`,
+        `Synced: ${done.down} added here, ${done.up} added to the database, ${fi} images filled in, ${p.same} identical${chosen.length ? `, ${chosen.length} updated as chosen` : ''}${left.length ? `. ${left.length} differ — choose below` : ''}${p.gone ? `. ${p.gone} deleted on this computer were not restored` : ''}`), left.length ? 'warn' : 'ok');
+      paintDiff(left, mine, remote, p.gone);
+    } catch (e) { LOG('商品庫同步', e); renderLib(); say(L('同步沒有完成：', 'Sync did not finish: ') + ((e && e.message) || e) + (done.down ? L(`（這台已新增 ${done.down} 個，都保留）`, ` (${done.down} already added here are kept)`) : ''), 'err'); }
+    finally { if (lk) lk.close(); syncBusy = false; const b2 = $('ttf-sync'); if (b2) b2.disabled = false; }
+  }
+  function paintDiff(left, mine, remote, gone) {
+    const box = $('ttf-syncdiff'); if (!box) return; const N = LIB_N(); box.innerHTML = '';
+    const bar = (keys, all) => { const d = document.createElement('div'); d.className = 'btnrow'; d.innerHTML = `<button class="btn ghost">${all ? L('全部用這台的', 'Use mine for all') : L('用這台的', 'Use mine')}</button><button class="btn ghost">${all ? L('全部用資料庫的', 'Use database for all') : L('用資料庫的', 'Use database')}</button>`; const [a, b] = d.children; a.onclick = () => libSync({ side: 'mine', keys }); b.onclick = () => libSync({ side: 'db', keys }); return d; };
+    if (left.length > 1) box.appendChild(bar(left.map((d) => d.k), true));
+    for (const d of left) {
+      const a = mine.get(d.k), b = remote.get(d.k), el = document.createElement('div'); el.className = 'syncf';
+      el.innerHTML = `<b>${escapeHtml(baseName(a.name))}</b>` + d.f.map((f) => `<div class="meta">${N[f]}${f === 'img' ? L('不同', ' differs') : L('：這台 ', ': mine ') + escapeHtml(libShow(f, a[f])) + L('，資料庫 ', ', database ') + escapeHtml(libShow(f, b[f]))}</div>`).join('');
+      el.appendChild(bar([d.k])); box.appendChild(el);
+    }
+    if (gone) { const g = document.createElement('button'); g.className = 'link'; g.textContent = L(`把刪過的 ${gone} 個也補回來`, `Restore the ${gone} deleted`); g.onclick = () => { state.libGone = []; saveState(); libSync(null); }; box.appendChild(g); }
+  }
+  // 別的分頁同步過：重讀商品庫，否則這個分頁下次存檔會用舊的蓋掉
+  window.addEventListener('storage', (e) => {
+    if (e.key !== 'ttf_libv') return;
+    try { const st = loadState(); if (!Array.isArray(st.lib)) return; const sel = new Set(state.lib.filter((x) => x.sel).map((x) => x.id)); state.lib = st.lib.map((x) => ({ ...x, sel: sel.has(x.id) })); state.imgs = st.imgs || state.imgs; state.libGone = st.libGone; if (!editing) renderLib(); } catch (x) { LOG('重讀商品庫', x); }
+  });
   function teamInit() {
+    { const sb = $('ttf-syncbox'); if (sb) { sb.classList.toggle('hide', !teamOn()); $('ttf-sync').onclick = () => libSync(null); } }
     const box = $('ttf-teambox'); if (!box) return;
     const paint = () => {
       if (!teamOn()) {
         box.innerHTML = `<div class="meta" style="margin-top:10px">${L('🔒 內部功能', '🔒 Internal feature')}</div><div class="btnrow"><input class="inp" type="password" id="ttf-teampw" placeholder="${L('密碼', 'Password')}" style="flex:1"><button class="btn ghost" id="ttf-teamgo">${L('解鎖', 'Unlock')}</button></div>`;
-        $('ttf-teamgo').onclick = async () => { const ok = await teamUnlock($('ttf-teampw').value); if (ok) { paint(); paintLogs(); } else { $('ttf-teampw').value = ''; $('ttf-teampw').placeholder = L('密碼不對', 'Wrong password'); } };
+        $('ttf-teamgo').onclick = async () => { const ok = await teamUnlock($('ttf-teampw').value); if (ok) { paint(); paintLogs(); const sb = $('ttf-syncbox'); if (sb) sb.classList.remove('hide'); } else { $('ttf-teampw').value = ''; $('ttf-teampw').placeholder = L('密碼不對', 'Wrong password'); } };
         return;
       }
       box.innerHTML = `<div class="meta" style="margin-top:10px">${L('LiveStock 對接', 'LiveStock link')} · ${escapeHtml(state.teamUrl || L('尚未設定網址', 'URL not set'))}</div>
@@ -3341,7 +3478,7 @@ function ttfillMain() {
       $('ttf-teamsync').onchange = (ev) => { state.teamSync = ev.target.checked; saveState(); };
       $('ttf-teamup').onclick = async () => teamUpload(await teamEntry(), $('ttf-livemsg'));
       $('ttf-teamurl').onclick = () => { state.teamUrl = ''; saveState(); teamOrigin(); paint(); };
-      $('ttf-teamoff').onclick = () => { state.teamTok = ''; state.teamSync = false; saveState(); teamWin = null; paint(); paintLogs(); };
+      $('ttf-teamoff').onclick = () => { state.teamTok = ''; state.teamSync = false; saveState(); teamWin = null; paint(); paintLogs(); const sb = $('ttf-syncbox'); if (sb) sb.classList.add('hide'); };
     };
     paint();
   }
