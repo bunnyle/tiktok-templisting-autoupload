@@ -130,6 +130,9 @@ TikTok 通知付款失敗時，那一單會標紅色「付款失敗」（評論�
 
 - 上傳後 LiveStock 會顯示放進了哪個場次。
 
+## v7.59
+- 自動設定 LIVE auction settings：起拍價、時長、競標方式。預設 $2、7 秒、Extended 3 秒，可以在「今天上架」改預設，也可以在商品裡單獨設定。提交前會核對。
+
 ## v7.58
 - 內部功能：商品庫可以在後台自動同步，不彈出視窗。需要另外安裝一次[後台同步元件](https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-live-sync.user.js)。沒有安裝就照舊用小視窗。
 

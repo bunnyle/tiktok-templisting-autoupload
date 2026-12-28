@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.58
+// @version      7.59
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -174,7 +174,7 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.58'; // 要和上面的 @version 一致
+  const VER = '7.59'; // 要和上面的 @version 一致
   const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
@@ -641,7 +641,7 @@ function ttfillMain() {
     if (!t.includes(T.slice(0, 40))) return false;
     return target === 'None of the above' || !t.includes('none of the above');
   }
-  const FORM_LABEL = { name: ['商品名稱', 'Product name'], cat: ['類目', 'Category'], weight: ['重量', 'Weight'], l: ['長', 'Length'], w: ['寬', 'Width'], h: ['高', 'Height'], qty: ['數量', 'Quantity'], bid: ['起拍價', 'Starting bid'], dur: ['時長', 'Duration'], wh: ['倉庫', 'Warehouse'], comp: ['電池/合規選項', 'Battery/compliance'], img: ['圖片', 'Image'] };
+  const FORM_LABEL = { name: ['商品名稱', 'Product name'], cat: ['類目', 'Category'], weight: ['重量', 'Weight'], l: ['長', 'Length'], w: ['寬', 'Width'], h: ['高', 'Height'], qty: ['數量', 'Quantity'], bid: ['起拍價', 'Starting bid'], dur: ['時長', 'Duration'], fmt: ['競標方式', 'Auction format'], wh: ['倉庫', 'Warehouse'], comp: ['電池/合規選項', 'Battery/compliance'], img: ['圖片', 'Image'] };
   // TikTok 的名稱框會自動刪掉中文字，所以核對時兩邊都先去掉中日韓文字再比
   const normNm = (s) => norm((s || '').replace(/[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/g, ''));
   let badNameSeen = '', badNameWant = '';   // 名字核對失敗時，記下輸入框實際的內容，方便查原因
@@ -706,27 +706,105 @@ function ttfillMain() {
   };
   const badMsg = (bad) => [L('填完後核對發現資料不完整：' + bad.map((k) => FORM_LABEL[k][0]).join('、') + nameNote(bad, true), 'Post-fill check failed: ' + bad.map((k) => FORM_LABEL[k][1]).join(', ') + nameNote(bad, false))];
 
-  // 拍賣設定（起拍價、時長、倉庫）腳本不去改，但提交前要確認它們有值、不是 0
+  // 倉庫腳本不去改，只讀出來給你看
   function readAuction(dd) {
     const val = (lab) => { const b = fieldBox(dd, lab); if (!b) return ''; const i = textInputs(b)[0]; return ((i && i.value) || b.innerText || '').replace(new RegExp('^\\s*\\*?\\s*' + lab, 'i'), '').replace(/[*$\s]+/g, ' ').replace(/^[^0-9A-Za-z]+/, '').trim(); };
     return { bid: val('Starting bid'), dur: val('Duration'), wh: val('Warehouse') };
   }
-  function checkAuction(dd) {
-    const a = readAuction(dd), bad = [];
-    // 只有起拍價（是輸入框，讀得準）空白或 0 才擋；時長、倉庫是下拉，只顯示給你看，讀不到顯示「?」不擋
-    if (!a.bid || !(parseFloat(a.bid.replace(/[^0-9.]/g, '')) > 0)) bad.push('bid');
-    a.dur = a.dur || '?'; a.wh = a.wh || '?';
+  /* LIVE auction settings：起拍價、時長、競標方式。預設 $2 · 7 秒 · Extended 3 秒；每個商品可以另外設定（存成「起拍價|時長|方式」，空白 = 用預設） */
+  const AUC_DEF = { bid: '2', dur: '7', fmt: 'ext3' };
+  const AUC_FMT = ['ext2', 'ext3', 'ext5', 'ext7', 'ext10', 'end'];
+  const fmtTxt = (f) => (f === 'end' ? 'Sudden end' : 'Extended ' + String(f).slice(3) + 's');
+  const aucGlobal = () => ({ ...AUC_DEF, ...(state.auc || {}) });
+  const aucParts = (x) => { const [bid = '', dur = '', fmt = ''] = String(x || '').split('|'); return { bid, dur, fmt: AUC_FMT.includes(fmt) ? fmt : '' }; };
+  const aucOf = (x) => { const g = aucGlobal(), o = aucParts(x); return { bid: o.bid || g.bid, dur: o.dur || g.dur, fmt: o.fmt || g.fmt }; };
+  const aucNote = (x) => { const o = aucParts(x); return [o.bid && '$' + o.bid, o.dur && o.dur + 's', o.fmt && fmtTxt(o.fmt)].filter(Boolean).join(' · '); };
+  const isSec = (t) => /^\d+\s*s$/i.test(norm(t));
+  // 時長下拉：欄位裡顯示「7s」的那一格
+  function durView(dd) {
+    const b = fieldBox(dd, 'Duration'); if (!b) return null;
+    const c = [...b.querySelectorAll('[class*="select"], [role="combobox"]')].filter((e) => { if (!visible(e)) return false; const q = e.getBoundingClientRect(); return q.height >= 10 && q.height <= 80; });
+    return c.find((e) => isSec(e.innerText)) || c.find((e) => [...e.querySelectorAll('input')].some((x) => isSec(x.value))) || c[0] || null;
+  }
+  function durNow(dd) {
+    const v = durView(dd); if (!v) return '';
+    const inp = v.matches('input') ? v : v.querySelector('input'), m = norm(v.innerText).match(/(\d+)\s*s\b/) || (inp && norm(inp.value).match(/(\d+)\s*s\b/));
+    return m ? m[1] : '';
+  }
+  // 競標方式的一格：從標題往上找，直到再上一層就會包含另一個選項
+  function fmtCard(dd, title, other) {
+    const h = findByText(dd, title)[0]; if (!h) return null;
+    let el = h;
+    while (el.parentElement && el.parentElement !== dd && !findByText(el.parentElement, other).length) el = el.parentElement;
+    return { h, el };
+  }
+  const fmtChips = (card) => [...card.el.querySelectorAll('*')].filter((e) => visible(e) && isSec(e.innerText) && ![...e.children].some((c) => isSec(c.innerText)) && !/timer to/i.test((e.parentElement || e).innerText || ''));
+  function fmtNow(dd) { // 'ext3' / 'end' / ''（讀不到）
+    const x = fmtCard(dd, 'Extended bidding', 'Sudden end'), e = fmtCard(dd, 'Sudden end', 'Extended bidding'); if (!x || !e) return '';
+    const on = (c) => { const q = c.el.querySelector('input[type="radio"]'), a = c.el.querySelector('[role="radio"][aria-checked]'); return q ? q.checked : a ? a.getAttribute('aria-checked') === 'true' : null; };
+    const xo = on(x), eo = on(e), ext = xo !== null && xo !== eo ? xo : fmtChips(x).length >= 2; // 選了 Extended 才會出現秒數按鈕
+    if (!ext) return 'end';
+    const m = norm(x.el.innerText).match(/timer to\s*(\d+)\s*s/); return m ? 'ext' + m[1] : '';
+  }
+  async function setAuction(dlg, row) {
+    const dd = () => getDialog() || dlg, a = row.auc || aucOf('');
+    for (let t = 0; t < 3; t++) {
+      let ok = true;
+      const f = fmtNow(dd());
+      if (f !== a.fmt) {
+        const x = fmtCard(dd(), 'Extended bidding', 'Sudden end'), e = fmtCard(dd(), 'Sudden end', 'Extended bidding'), c = a.fmt === 'end' ? e : x;
+        if (c) {
+          ok = false;
+          if (a.fmt === 'end' || f === 'end' || !f) { realClick(c.h); await sleep(350); }
+          if (a.fmt !== 'end' && fmtNow(dd()) !== a.fmt) {
+            const x2 = fmtCard(dd(), 'Extended bidding', 'Sudden end'), chip = x2 && fmtChips(x2).find((q) => norm(q.innerText).replace(/\s/g, '') === a.fmt.slice(3) + 's');
+            if (chip) { realClick(chip); await sleep(350); }
+          }
+        }
+      }
+      if (durNow(dd()) !== a.dur) {
+        const v = durView(dd());
+        if (v) {
+          ok = false; realClick(v);
+          const opts = () => { // 只找展開的清單，不可以按到 Extended 裡面的 7s 按鈕
+            const cards = ['Extended bidding', 'Sudden end'].map((q, k) => fmtCard(dd(), q, ['Sudden end', 'Extended bidding'][k])).filter(Boolean);
+            const c = [...document.querySelectorAll('li, [role="option"], [class*="option"]')].filter((o) => visible(o) && isSec(o.innerText) && !v.contains(o) && !o.contains(v) && !o.closest('#ttfill-panel') && !cards.some((k) => k.el.contains(o)));
+            return c.filter((o) => !c.some((q) => q !== o && o.contains(q)));
+          };
+          await waitFor(() => (opts().length >= 2 ? 1 : null), 2500);
+          const list = opts(), hit = list.find((o) => norm(o.innerText).replace(/\s/g, '') === a.dur + 's');
+          if (hit) { realClick(hit.closest('li, [role="option"]') || hit); await sleep(350); }
+          else {
+            document.activeElement && document.activeElement.blur && document.activeElement.blur(); realClick(v); await sleep(200);
+            if (list.length) throw E(`TikTok 的時長沒有 ${a.dur}s 可選（只有 ${list.map((o) => norm(o.innerText)).join('、')}），請改商品或預設的時長`, `TikTok has no ${a.dur}s duration (only ${list.map((o) => norm(o.innerText)).join(', ')}) — change the duration setting`, true);
+          }
+        }
+      }
+      { const b = fieldBox(dd(), 'Starting bid'), i = b && textInputs(b)[0]; if (i && !numSame(i.value, a.bid)) { ok = false; if (t < 2) setVal(i, a.bid); else typeVal(i, a.bid); await sleep(250); } }
+      if (ok) return;
+    }
+  }
+  function checkAuction(dd, row) {
+    const a = readAuction(dd), bad = [], w = (row && row.auc) || aucOf('');
+    const bidN = parseFloat(a.bid.replace(/[^0-9.]/g, '')); if (!(bidN > 0) || !numSame(bidN, w.bid)) bad.push('bid');
+    // 時長、競標方式：讀到不一樣就擋；完全讀不到時，只有你改過預設值才擋（預設值就只顯示「?」提醒）
+    const d = durNow(dd), f = fmtNow(dd);
+    if (d ? d !== w.dur : w.dur !== AUC_DEF.dur) bad.push('dur');
+    if (f ? f !== w.fmt : w.fmt !== AUC_DEF.fmt) bad.push('fmt');
+    a.dur = d ? d + 's' : '?'; a.fmt = f ? fmtTxt(f) : '?'; a.wh = a.wh || '?';
     return { a, bad };
   }
-  // 按 Submit 前的最後一道核對：整張表單重新讀一遍（名稱、類目、重量、尺寸、數量、電池選項、圖片、起拍價、時長、倉庫）
+  // 按 Submit 前的最後一道核對：整張表單重新讀一遍（名稱、類目、重量、尺寸、數量、電池選項、圖片、起拍價、時長、競標方式、倉庫）
   async function finalGate(dlg, row) {
-    const dd = () => getDialog() || dlg, want = row._catView || '';
-    let bad = checkForm(dd(), row, want).concat(checkAuction(dd()).bad);
+    const dd = () => getDialog() || dlg, want = row._catView || '', AU = ['bid', 'dur', 'fmt'];
+    let bad = checkForm(dd(), row, want).concat(checkAuction(dd(), row).bad);
     if (bad.length) {
-      await fixForm(dlg, row, bad.filter((k) => !['cat', 'bid', 'dur', 'wh'].includes(k))); await sleep(900);
-      bad = checkForm(dd(), row, want).concat(checkAuction(dd()).bad);
+      await fixForm(dlg, row, bad.filter((k) => !['cat', 'wh', ...AU].includes(k)));
+      if (bad.some((k) => AU.includes(k))) await setAuction(dlg, row);
+      await sleep(900);
+      bad = checkForm(dd(), row, want).concat(checkAuction(dd(), row).bad);
     }
-    return { bad, a: checkAuction(dd()).a };
+    return { bad, a: checkAuction(dd(), row).a };
   }
 
   async function fillRow(row) {
@@ -827,6 +905,9 @@ function ttfillMain() {
       const li = state.lib.find((x) => x.id === row.libId) || state.lib.find((x) => row.tpl && norm(x.name) === norm(row.tpl));
       if (li) row.img = li.img || '';
       await setImage(getDialog() || d2, row);
+      // 7. LIVE auction settings（用商品和預設「現在」的設定）
+      row.auc = aucOf(li && li.auc);
+      await setAuction(getDialog() || d2, row);
       if (!row.cat) {
         const left0 = await verifyRow(d2, row, '');
         if (left0.length) throw E(badMsg(left0)[0], badMsg(left0)[0], true);
@@ -1543,7 +1624,7 @@ function ttfillMain() {
         return skip('❌ ' + badMsg(g.bad)[0], L('⚠️ 提交前最後核對沒通過，沒有按 Submit：', '⚠️ Final check before Submit failed — not submitting: ') + badMsg(g.bad)[0] + L('。改好後手動按 Submit', '. Fix it, then press Submit manually'), 'err');
       }
       LOG('最後核對通過', g.a);
-      setMsg(L(`✓ 提交前最後核對通過：數量 ${row.qty}${row.qtyDef ? '（預設）' : ''} · 起拍價 ${g.a.bid} · 時長 ${g.a.dur} · 倉庫 ${g.a.wh}`, `✓ Final check passed: qty ${row.qty}${row.qtyDef ? ' (default)' : ''} · start bid ${g.a.bid} · duration ${g.a.dur} · warehouse ${g.a.wh}`), 'ok');
+      setMsg(L(`✓ 提交前最後核對通過：數量 ${row.qty}${row.qtyDef ? '（預設）' : ''} · 起拍價 ${g.a.bid} · 時長 ${g.a.dur} · ${g.a.fmt} · 倉庫 ${g.a.wh}`, `✓ Final check passed: qty ${row.qty}${row.qtyDef ? ' (default)' : ''} · start bid ${g.a.bid} · duration ${g.a.dur} · ${g.a.fmt} · warehouse ${g.a.wh}`), 'ok');
       await sleep(700); }
     row.status = '已填好'; saveState(); render();
     if (!submit) {
@@ -2470,6 +2551,7 @@ function ttfillMain() {
     .ac .path{color:var(--muted)}
     .ac .none{color:var(--muted);cursor:default}
     .list.tall{max-height:clamp(120px,34vh,300px)}
+    .aucrow{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}.aucrow select.inp{padding:0 6px}
     .stick{position:sticky;bottom:-14px;z-index:3;margin:0 -14px -14px;padding:8px 14px 12px;background:#f8f8fa;border-top:.5px solid var(--line)}
     .stick .btn{margin:0}
     .syncf{border-top:.5px solid var(--line);padding:8px 0;font-size:12px}.syncf b{display:block;font-weight:600}
@@ -2593,6 +2675,12 @@ function ttfillMain() {
     <div class="bd" id="tab-go">
       <div id="view-setup">
         <div class="frow" id="ttf-fieldrow"></div>
+        <div class="sec" style="margin:8px 0 4px">${L('拍賣設定（所有商品的預設）', 'LIVE auction settings (default for all)')}</div>
+        <div class="aucrow">
+          <label class="field"><span>${L('起拍價 $', 'Starting bid $')}</span><input class="inp" type="text" inputmode="decimal" id="ttf-abid"></label>
+          <label class="field"><span>${L('時長', 'Duration')}</span><select class="inp" id="ttf-adur"></select></label>
+          <label class="field"><span>${L('競標方式', 'Format')}</span><select class="inp" id="ttf-afmt"></select></label>
+        </div>
         <div class="sec" style="margin:8px 0 4px">${L('名稱格式（拖動調整順序）', 'Name format (drag to reorder)')}</div>
         <div class="els" id="ttf-els"></div>
         <div class="fmtprev" id="ttf-fmtprev"></div>
@@ -2838,7 +2926,18 @@ function ttfillMain() {
     anchor.parentElement.appendChild(m);
     setTimeout(() => root.addEventListener('click', () => m.remove(), { once: true }), 0);
   }
+  const AUC_DUR = ['3', '5', '7', '10', '15'];
+  const fmtOpt = (f) => (f === 'end' ? L('Sudden end（時間到就結束）', 'Sudden end') : L(`Extended（最後 ${f.slice(3)} 秒延長）`, `Extended ${f.slice(3)}s`));
+  const aucOpts = (list, cur, txt, blank) => (blank ? `<option value="">${blank}</option>` : '') + (cur && !list.includes(cur) ? [...list, cur] : list).map((v) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${txt(v)}</option>`).join('');
+  function paintAuc() {
+    const g = aucGlobal(), b = $('ttf-abid'), d = $('ttf-adur'), f = $('ttf-afmt'); if (!b) return;
+    b.value = g.bid; d.innerHTML = aucOpts(AUC_DUR, g.dur, (v) => v + 's'); f.innerHTML = aucOpts(AUC_FMT, g.fmt, fmtOpt);
+    const save = (k, v) => { state.auc = { ...aucGlobal(), [k]: v }; saveState(); };
+    b.onchange = () => { const v = b.value.trim().replace(/^\$/, '') || AUC_DEF.bid; if (!/^\d+(\.\d{1,2})?$/.test(v) || !(+v > 0)) { b.value = aucGlobal().bid; return; } b.value = v; save('bid', v); };
+    d.onchange = () => save('dur', d.value); f.onchange = () => save('fmt', f.value);
+  }
   function paintFields() {
+    paintAuc();
     const box = $('ttf-fieldrow'); if (!box) return;
     box.innerHTML = '';
     state.fields.forEach((f, i) => {
@@ -2955,6 +3054,7 @@ function ttfillMain() {
         <label>${L('重量 lb', 'Weight lb')}</label><input class="inp" type="text" data-f="weight" value="${escapeHtml(it.weight || '')}" placeholder="1.5">
         <label>${L('圖片', 'Image')}</label><div><div class="gallery fpick" data-img="${escapeHtml(it.img || '')}"></div></div>
         <label>${L('電池', 'Battery')}</label><label class="switch" style="margin:0;color:var(--ink)"><input type="checkbox" data-b="battery" ${it.battery ? 'checked' : ''}>${L('含鋰電池（裝在產品內）', 'Contains lithium-ion battery (installed)')}</label>
+        ${(() => { const o = aucParts(it.auc), g = aucGlobal(); return `<label>${L('拍賣', 'Auction')}</label><div class="aucrow"><input class="inp" type="text" inputmode="decimal" data-au="bid" value="${escapeHtml(o.bid)}" placeholder="$${escapeHtml(g.bid)}" title="${L('起拍價，留空＝用預設', 'Starting bid, blank = default')}"><select class="inp" data-au="dur" title="${L('時長', 'Duration')}">${aucOpts(AUC_DUR, o.dur, (v) => v + 's', L('預設', 'Default'))}</select><select class="inp" data-au="fmt" title="${L('競標方式', 'Format')}">${aucOpts(AUC_FMT, o.fmt, fmtOpt, L('預設方式', 'Default format'))}</select></div>`; })()}
         <label>H · W · L</label><div class="dims"><input class="inp" type="text" data-f="h" placeholder="H" value="${escapeHtml(it.h || '')}"><input class="inp" type="text" data-f="w" placeholder="W" value="${escapeHtml(it.w || '')}"><input class="inp" type="text" data-f="l" placeholder="L" value="${escapeHtml(it.l || '')}"></div>
       </div>
       <div style="margin-top:10px;display:flex;align-items:center;gap:6px">
@@ -3005,6 +3105,7 @@ function ttfillMain() {
     d.querySelectorAll('input[data-f]').forEach((i) => (v[i.dataset.f] = i.value.trim()));
     const b = d.querySelector('input[data-b=battery]'); v.battery = !!(b && b.checked);
     const fp = d.querySelector('.fpick'); v.img = fp ? fp.dataset.img || '' : '';
+    { const g = (k) => { const e = d.querySelector(`[data-au=${k}]`); return e ? e.value.trim() : ''; }, bid = g('bid').replace(/^\$/, ''), a = [bid, g('dur'), g('fmt')]; if (bid && (!/^\d+(\.\d{1,2})?$/.test(bid) || !(+bid > 0))) return L('起拍價要填大於 0 的數字，或留空', 'Starting bid must be above 0, or blank'); v.auc = a.some(Boolean) ? a.join('|') : ''; }
     if (!v.name) return L('請填名稱', 'Please enter a name');
     for (const k of ['weight', 'h', 'w', 'l']) if (!(parseFloat(v[k]) > 0)) return L('重量和長寬高要填正數', 'Weight and dimensions must be positive numbers');
     if (v.qty && !/^\d+$/.test(v.qty)) return L('數量要填整數，或留空', 'Quantity must be a whole number, or blank');
@@ -3070,7 +3171,7 @@ function ttfillMain() {
             </div>
           </div>
           <div class="meta" title="${escapeHtml(it.cat || '')}">${it.cat ? escapeHtml(it.cat) + (cats.paths.length && !catSet.has(norm(resolveCat(it.cat))) ? ` <span class="tag t-warn">${L('不在類目庫', 'Not in list')}</span>` : '') : `<span class="tag t-warn">${L('沒有類目', 'No category')}</span>`}</div>
-          <div class="meta">${escapeHtml(it.weight)} lb · H${escapeHtml(it.h)} × W${escapeHtml(it.w)} × L${escapeHtml(it.l)}${it.qty ? ' · ' + L('數量', 'Qty') + ' ' + escapeHtml(it.qty) : ''}${it.battery ? ` · <span class="tag t-info">🔋 ${L('含電池', 'Battery')}</span>` : ''}</div>`;
+          <div class="meta">${escapeHtml(it.weight)} lb · H${escapeHtml(it.h)} × W${escapeHtml(it.w)} × L${escapeHtml(it.l)}${it.qty ? ' · ' + L('數量', 'Qty') + ' ' + escapeHtml(it.qty) : ''}${it.auc ? ' · ' + escapeHtml(aucNote(it.auc)) : ''}${it.battery ? ` · <span class="tag t-info">🔋 ${L('含電池', 'Battery')}</span>` : ''}</div>`;
         const mt = d.querySelector('[data-thumb]');
         if (mt) imgURL(mt.dataset.thumb).then((u) => { if (u) mt.style.backgroundImage = `url("${u}")`; });
         d.querySelector('[data-a=edit]').onclick = () => { editing = it.id; renderLib(); };
@@ -3362,19 +3463,21 @@ function ttfillMain() {
   const libBump = () => { try { localStorage.setItem('ttf_libv', String(Date.now())); } catch (e) { /* 空 */ } }; // 通知其他直播間分頁重讀商品庫
   // 新增 / 修改 / 刪除之後：馬上存到伺服器（在按鈕點擊裡呼叫，才不會被擋彈出視窗）
   function libChanged() { if (teamOn()) { state.libDirty = 1; saveState(); } libBump(); if (!teamOn()) return; if (syncBusy) syncAgain = true; else libSync(null); }
-  const LIB_F = ['cat', 'qty', 'weight', 'h', 'w', 'l', 'battery'];
-  const LIB_N = () => ({ cat: L('類目', 'Category'), qty: L('數量', 'Qty'), weight: L('重量', 'Weight'), h: 'H', w: 'W', l: 'L', battery: L('電池', 'Battery'), img: L('圖片', 'Image') });
+  const LIB_F0 = ['cat', 'qty', 'weight', 'h', 'w', 'l', 'battery'];
+  let aucCap = false; // 後台元件 / 同步頁是舊版時不認得拍賣設定：那時就不比對、也不覆蓋它
+  const libF = () => (aucCap ? [...LIB_F0, 'auc'] : LIB_F0);
+  const LIB_N = () => ({ cat: L('類目', 'Category'), qty: L('數量', 'Qty'), weight: L('重量', 'Weight'), h: 'H', w: 'W', l: 'L', battery: L('電池', 'Battery'), img: L('圖片', 'Image'), auc: L('拍賣設定', 'Auction settings') });
   const libVal = (f, v) => (f === 'battery' ? !!v : f === 'cat' ? norm(v) : v == null || String(v).trim() === '' ? '' : Number.isFinite(+v) ? +v : String(v).trim());
-  const libShow = (f, v) => (f === 'battery' ? (v ? L('有', 'Yes') : L('沒有', 'No')) : f === 'cat' ? (lastSeg(v) || '—') : String(v || '—'));
+  const libShow = (f, v) => (f === 'auc' ? aucNote(v) || L('預設', 'Default') : f === 'battery' ? (v ? L('有', 'Yes') : L('沒有', 'No')) : f === 'cat' ? (lastSeg(v) || '—') : String(v || '—'));
   const hexOf = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, '0')).join('');
-  const libSig = (a) => JSON.stringify([...LIB_F.map((f) => libVal(f, a[f])), a.sha || '']);
+  const libSig = (a) => JSON.stringify([...LIB_F0.map((f) => libVal(f, a[f])), a.sha || '', ...(aucCap && a.auc ? [String(a.auc)] : [])]);
   function syncPlan(local, remote, tomb, del) { // Map(key → {…內容, sha})；tomb：伺服器的刪除記號；del：這台刪掉、還沒告訴伺服器的
     const p = { same: [], up: [], push: [], pull: [], down: [], fillUp: [], fillDown: [], rm: [], del: [], diff: [] };
     for (const [k, a] of local) {
       const b = remote.get(k), it = a.it;
       if (!b) { if ((tomb.get(k) || 0) > (it.mt || 0)) p.rm.push(k); else p.up.push(k); continue; }
       if (libSig(a) === libSig(b)) { p.same.push(k); continue; }
-      const f = LIB_F.filter((x) => libVal(x, a[x]) !== libVal(x, b[x])); if ((a.sha || '') !== (b.sha || '')) f.push('img');
+      const f = libF().filter((x) => libVal(x, a[x]) !== libVal(x, b[x])); if ((a.sha || '') !== (b.sha || '')) f.push('img');
       const mineCh = it.sv && libSig(a) !== it.sg, srvCh = it.sv && b.rev !== it.sv;
       if (mineCh && !srvCh) p.push.push(k); else if (srvCh && !mineCh) p.pull.push(k);
       else if (!it.sv && f.length === 1 && f[0] === 'img' && !(a.sha && b.sha)) (a.sha ? p.fillUp : p.fillDown).push(k);
@@ -3397,7 +3500,7 @@ function ttfillMain() {
   const bg = { on: false, ok: false, user: '' }, bgWait = new Map();
   window.addEventListener('message', (ev) => {
     const d = ev.data; if (ev.origin !== location.origin || !d || typeof d !== 'object') return;
-    if (d.type === 'ttfbg-state') { bg.on = true; bg.ok = !!d.ok; bg.user = String(d.user || ''); try { paintBg(); } catch (e) { /* 面板還沒好 */ } }
+    if (d.type === 'ttfbg-state') { bg.on = true; bg.v = parseFloat(d.v) || 0; bg.ok = !!d.ok; bg.user = String(d.user || ''); try { paintBg(); } catch (e) { /* 面板還沒好 */ } }
     else if (d.type === 'ttf-lib-re' && bgWait.has(d.rid)) { const h = bgWait.get(d.rid); bgWait.delete(d.rid); if (d.ok) h.ok(d); else h.no(new Error(d.err || 'error')); }
   });
   const bgAsk = (op, data) => new Promise((ok, no) => {
@@ -3409,7 +3512,7 @@ function ttfillMain() {
   function paintBg() {
     const el = $('ttf-bg'); if (!el) return;
     el.classList.toggle('hide', !teamOn());
-    el.innerHTML = bg.ok ? `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>`
+    el.innerHTML = bg.ok ? `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>${bg.v < 1.1 ? `<div><a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('更新後台同步元件（舊版不會同步拍賣設定）', 'Update background sync (this version does not sync auction settings)')}</a></div>` : ''}`
       : bg.on ? `<span class="meta" style="white-space:normal">${L('後台同步已安裝。按一次「同步」登入，之後就不會再有視窗。', 'Background sync is installed. Press Sync once to log in; no window after that.')}</span>`
         : `<a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('安裝後台同步（不再彈出視窗，自動更新）', 'Install background sync (no pop-up window, updates by itself)')}</a>`;
   }
@@ -3442,7 +3545,7 @@ function ttfillMain() {
     let iv; const close = () => { clearInterval(iv); window.removeEventListener('message', on); try { w.close(); } catch (e) { /* 空 */ } };
     const up = new Promise((ok, no) => {
       const t0 = Date.now(); let heard = false;
-      onReady = (d) => { heard = true; if (d.st === 'ok') ok(); else if (d.st === 'login') say(L('請在小視窗登入（這台只需一次）', 'Log in in the small window (once per computer)')); else if (d.st === 'err') no(new Error(d.err || 'error')); };
+      onReady = (d) => { heard = true; if (d.st === 'ok') ok(d.auc); else if (d.st === 'login') say(L('請在小視窗登入（這台只需一次）', 'Log in in the small window (once per computer)')); else if (d.st === 'err') no(new Error(d.err || 'error')); };
       const tick = () => {
         if (w.closed) return no(new Error(L('同步視窗被關掉了', 'The sync window was closed')));
         const dt = Date.now() - t0;
@@ -3462,7 +3565,7 @@ function ttfillMain() {
   async function libLocal() { // 這台的商品＋圖片指紋
     const m = new Map(), shaOf = new Map(), idOf = new Map();
     for (const im of state.imgs) { const b = await imgGet(im.id).catch(() => null); if (!b) continue; const h = hexOf(await crypto.subtle.digest('SHA-256', await b.arrayBuffer())); shaOf.set(im.id, h); if (!idOf.has(h)) idOf.set(h, im.id); }
-    for (const it of state.lib) { const k = libKey(it.name); if (k && !m.has(k)) m.set(k, { it, name: it.name, ...Object.fromEntries(LIB_F.map((f) => [f, it[f]])), sha: shaOf.get(it.img) || '' }); }
+    for (const it of state.lib) { const k = libKey(it.name); if (k && !m.has(k)) m.set(k, { it, name: it.name, ...Object.fromEntries(libF().map((f) => [f, it[f]])), sha: shaOf.get(it.img) || '' }); }
     return { m, idOf };
   }
   // pick：null = 正常同步；{ side:'mine'|'db', keys:[…] } = 對「兩邊不同」的商品做選擇
@@ -3478,8 +3581,8 @@ function ttfillMain() {
     const c = { down: 0, rm: 0, up: 0, del: 0, iu: 0, id: 0, same: 0 }; let last = null;
     const redraw = () => { if (auto && !(c.down + c.rm)) return; if (editing) renderPick(); else renderLib(); }; // 有人在編輯就不重畫，免得清掉打到一半的字
     try {
-      if (useBg) lk = { ask: bgAsk, close() {} };
-      else { if (bg.on) window.postMessage({ type: 'ttfbg-want', origin }, location.origin); lk = libLink(origin, say); await lk.up; }
+      if (useBg) { lk = { ask: bgAsk, close() {} }; aucCap = bg.v >= 1.1; }
+      else { if (bg.on) window.postMessage({ type: 'ttfbg-want', origin }, location.origin); lk = libLink(origin, say); aucCap = !!(await lk.up); }
       for (let round = 0; round < 5; round++) {
         syncAgain = false; say(L('比對中…', 'Comparing…'));
         const { m: mine, idOf } = await libLocal(), got = await lk.ask('get', {}); let upAt = got.upAt || 0;
@@ -3502,7 +3605,7 @@ function ttfillMain() {
           if (hexOf(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer())) !== sha) throw new Error(L('圖片下載不完整，請再同步一次', 'Image download was incomplete — sync again'));
           const id = 'img' + uid(); await imgPut(id, blob); state.imgs.push({ id, name: g.name || 'image.jpg', w: g.w, h: g.h }); idOf.set(sha, id); saveState(); return id;
         };
-        const pack = (a) => ({ name: a.name, ...Object.fromEntries(LIB_F.map((f) => [f, f === 'battery' ? !!a[f] : String(a[f] == null ? '' : a[f])])), sha: a.sha || '', mt: (a.it && a.it.mt) || Date.now() });
+        const pack = (a) => ({ name: a.name, ...Object.fromEntries(libF().map((f) => [f, f === 'battery' ? !!a[f] : String(a[f] == null ? '' : a[f])])), sha: a.sha || '', mt: (a.it && a.it.mt) || Date.now() });
         const mark = (it, rev, sig) => { it.sv = rev; it.sg = sig; };
         // 1) 這台的新增、修改、刪除 → 伺服器（先圖片後商品，所以伺服器上的商品一定有圖）
         const out = [];
@@ -3523,16 +3626,16 @@ function ttfillMain() {
         // 2) 其他電腦的新增、修改、刪除 → 這台（逐個存，中斷了再按會接著做）
         for (const k of p.down) {
           const v = remote.get(k), id = await takeImg(v.sha); if (state.lib.some((x) => libKey(x.name) === k)) continue;
-          const it = { id: uid(), sel: false, name: v.name, mt: v.mt || 1 }; for (const f of LIB_F) it[f] = v[f]; if (id) it.img = id; mark(it, v.rev, libSig(v));
+          const it = { id: uid(), sel: false, name: v.name, mt: v.mt || 1 }; for (const f of libF()) it[f] = v[f]; if (id) it.img = id; mark(it, v.rev, libSig(v));
           state.lib.push(it); c.down++; saveState();
         }
-        for (const k of [...pull, ...p.fillDown]) { const it = mine.get(k).it, v = remote.get(k), id = await takeImg(v.sha); for (const f of LIB_F) it[f] = v[f]; it.img = id; it.mt = v.mt || 1; mark(it, v.rev, libSig(v)); c.down++; saveState(); }
+        for (const k of [...pull, ...p.fillDown]) { const it = mine.get(k).it, v = remote.get(k), id = await takeImg(v.sha); for (const f of libF()) it[f] = v[f]; it.img = id; it.mt = v.mt || 1; mark(it, v.rev, libSig(v)); c.down++; saveState(); }
         for (const k of p.rm) { const it = mine.get(k).it; if (editing === it.id) continue; state.lib = state.lib.filter((x) => x !== it); c.rm++; saveState(); }
         for (const k of p.same) mark(mine.get(k).it, remote.get(k).rev, libSig(remote.get(k)));
         c.same = p.same.length; state.libUpAt = upAt; last = { left: p.diff.filter((d) => !chosen.includes(d.k)), mine, remote };
         if (!syncAgain || editing) break;
       }
-      state.libDirty = syncAgain ? 1 : 0; state.libAuto = 1; delete state.libGone; saveState(); if (!auto || c.up + c.down + c.rm + c.del) libBump(); redraw();
+      state.libDirty = syncAgain ? 1 : 0; state.libAuto = 1; if (!syncAgain) bgNext = 0; delete state.libGone; saveState(); if (!auto || c.up + c.down + c.rm + c.del) libBump(); redraw();
       const n = last.left.length, parts = [], en = [];
       if (c.up) { parts.push(`已存到伺服器 ${c.up} 個`); en.push(`${c.up} saved to the server`); }
       if (c.del) { parts.push(`伺服器刪除 ${c.del} 個`); en.push(`${c.del} deleted on the server`); }
@@ -4850,7 +4953,7 @@ function ttfillMain() {
       if (busy) return;
       const btn = $('ttf-fullexp'); btn.disabled = true;
       try {
-        const settings = { pt: state.pt, qty: state.qty, lang: state.lang, auto: state.auto, defImg: state.defImg };
+        const settings = { auc: aucGlobal(), pt: state.pt, qty: state.qty, lang: state.lang, auto: state.auto, defImg: state.defImg };
         const parts = ['{"type":"ttfill-backup","version":2,"lib":' + JSON.stringify(state.lib) + ',"cats":' + JSON.stringify(cats) + ',"settings":' + JSON.stringify(settings) + ',"images":['];
         let n = 0, miss = 0;
         for (let i = 0; i < state.imgs.length; i++) {
@@ -4899,7 +5002,7 @@ function ttfillMain() {
         const r = mergeLib(Array.isArray(lib) ? lib.map((x) => (x && same[x.img] ? { ...x, img: same[x.img] } : x)) : lib);
         if (data.settings && same[data.settings.defImg]) data.settings.defImg = same[data.settings.defImg];
         const n = c ? mergeCats(c) : 0;
-        if (data.settings) { for (const k of ['pt', 'qty', 'lang', 'auto', 'defImg']) if (data.settings[k] !== undefined && (k !== 'defImg' || !state.defImg)) state[k] = data.settings[k]; saveState(); }
+        if (data.settings) { for (const k of ['auc', 'pt', 'qty', 'lang', 'auto', 'defImg']) if (data.settings[k] !== undefined && (k !== 'defImg' || !state.defImg)) state[k] = data.settings[k]; saveState(); }
         curTab = 'lib'; buildUI();
         bk(L(`匯入完成：商品新增 ${r.added} 個、更新 ${r.updated} 個；類目新增 ${Math.max(n, 0)} 個；圖片新增 ${ni} 張${nf ? `（${nf} 張失敗）` : ''}`, `Imported: ${r.added} products added, ${r.updated} updated; ${Math.max(n, 0)} categories, ${ni} images added`));
         return;

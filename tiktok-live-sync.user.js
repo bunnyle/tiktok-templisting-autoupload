@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Live小助手 · 後台同步
 // @namespace    bunnyle.tiktok.live.sync
-// @version      1.0
+// @version      1.1
 // @description  讓 TikTok Live小助手在後台同步商品庫，不用彈出視窗。只負責連線，不會讀取或改動 TikTok 頁面。
 // @author       Lok
 // @match        https://shop.tiktok.com/streamer/live/*
@@ -24,7 +24,7 @@
    - 之後小助手用 postMessage 請它讀寫商品庫（tk/__lib）和圖片（tk/__limg_…），不碰其他資料。 */
 (function () {
   'use strict';
-  const VER = '1.0', send = (m) => window.postMessage(m, location.origin);
+  const VER = '1.1', send = (m) => window.postMessage(m, location.origin);
 
   /* ---------- 同步頁：取得登入憑證 ---------- */
   if (/\.netlify\.app$/.test(location.hostname)) {
@@ -93,7 +93,7 @@
   }
 
   /* ---------- 商品庫讀寫（和 listing-sync.html 用同一份資料、同一套規則）---------- */
-  const CK = 700000, txt = (v, n) => String(v == null ? '' : v).slice(0, n), F = ['cat', 'qty', 'weight', 'h', 'w', 'l'];
+  const CK = 700000, txt = (v, n) => String(v == null ? '' : v).slice(0, n), F = ['cat', 'qty', 'weight', 'h', 'w', 'l', 'auc'];
   const item = (v) => { const o = { name: txt(v.name, 300) }; for (const f of F) o[f] = txt(v[f], 300); o.battery = !!v.battery; o.mt = +v.mt || Date.now(); o.sha = /^[0-9a-f]{64}$/.test(v.sha || '') ? v.sha : ''; return o; };
   const keyOf = async (name) => { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(name).replace(/\s*-\s*\{PT\}\s*-\s*\{DATE\}\s*$/, '').replace(/[*＊]/g, '').replace(/\s+/g, ' ').trim().toLowerCase())); return 'k' + [...new Uint8Array(h)].slice(0, 12).map((x) => x.toString(16).padStart(2, '0')).join(''); };
   const sha = (h) => { if (!/^[0-9a-f]{64}$/.test(h || '')) throw new Error('圖片編號不對'); return h; };
