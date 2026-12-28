@@ -130,6 +130,9 @@ TikTok 通知付款失敗時，那一單會標紅色「付款失敗」（評論�
 
 - 上傳後 LiveStock 會顯示放進了哪個場次。
 
+## v7.58
+- 內部功能：商品庫可以在後台自動同步，不彈出視窗。需要另外安裝一次[後台同步元件](https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-live-sync.user.js)。沒有安裝就照舊用小視窗。
+
 ## v7.57
 - 內部功能：商品庫同步改用獨立的小頁面，不再經過 LiveStock。登入一次後，小視窗會自己關閉。
 - 內部功能：新增、修改、刪除會馬上存到伺服器，其他電腦同步時跟著改。刪除前會提示所有電腦都會刪除。
