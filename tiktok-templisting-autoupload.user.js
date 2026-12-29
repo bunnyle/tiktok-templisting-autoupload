@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.59
+// @version      7.60
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -21,6 +21,8 @@
   const NET = window.__ttNet = { buf: [], bytes: 0, socks: [], http: {}, t0: Date.now(), on: true };
   const MAX_BYTES = 1024 * 1024, MAX_ONE = 100 * 1024;
   const cleanUrl = (u) => { try { const x = new URL(String(u), location.href); return x.origin + x.pathname + (x.search ? '?' + [...x.searchParams.keys()].join('&') : ''); } catch (e) { return String(u).split('?')[0]; } };
+  // 直播間編號：只從 TikTok 自己的請求網址裡看 room_id
+  const seeRoom = (u) => { const m = /[?&]room_id=(\d{15,21})(?:&|$)/.exec(String(u || '')); if (m) NET.room = m[1]; };
   const push = (e) => {
     NET.buf.push(e); NET.bytes += e.len || 0;
     while (NET.bytes > MAX_BYTES && NET.buf.length > 20) { const o = NET.buf.shift(); NET.bytes -= o.len || 0; }
@@ -43,6 +45,7 @@
     const WS = window.WebSocket, seen = new WeakSet();
     const attach = (ws, how) => {
       if (!ws || seen.has(ws)) return; seen.add(ws);
+      seeRoom(ws.url);
       const info = { url: cleanUrl(ws.url), how, n: 0, bytes: 0, bin: 0, t: Date.now() };
       NET.socks.push(info);
       ws.addEventListener('close', (ev) => { info.closed = Date.now(); info.code = ev.code; });
@@ -81,7 +84,7 @@
     if (f) window.fetch = function (...a) {
       const p = f.apply(this, a);
       try {
-        const u = String((a[0] && a[0].url) || a[0] || '');
+        const u = String((a[0] && a[0].url) || a[0] || ''); seeRoom(u);
         if (POLL.test(u)) p.then((res) => { try { const k = tally(u); res.clone().arrayBuffer().then((d) => poll(k, d)).catch(() => {}); } catch (e) { /* 空 */ } }).catch(() => {});
         else if (WEB.test(u) && !SKIP.test(u)) tally(u);
         if (wantUrl(u) && !POLL.test(u)) p.then((res) => { try { const k = tally(u); const ct = res.headers.get('content-type') || ''; const c = res.clone(); (/json|text/i.test(ct) ? c.text() : c.arrayBuffer()).then((d) => record('fetch', k, d)).catch(() => {}); } catch (e) { /* 空 */ } }).catch(() => {});
@@ -94,7 +97,7 @@
     XMLHttpRequest.prototype.open = function (m, u, ...r) { try { this.__ttUrl = String(u || ''); } catch (e) { /* 空 */ } return XO.call(this, m, u, ...r); };
     XMLHttpRequest.prototype.send = function (...a) {
       try {
-        const u = this.__ttUrl || '';
+        const u = this.__ttUrl || ''; seeRoom(u);
         if (POLL.test(u)) this.addEventListener('load', () => { try { const k = tally(u); const rt = this.responseType; if (rt === 'arraybuffer') poll(k, this.response); else if (rt === 'blob') this.response.arrayBuffer().then((d) => poll(k, d)).catch(() => {}); else NET.pollText = (NET.pollText || 0) + 1; } catch (e) { /* 空 */ } });
         else if (WEB.test(u) && !SKIP.test(u)) tally(u);
         if (wantUrl(u) && !POLL.test(u)) this.addEventListener('load', () => { try { const k = tally(u); const rt = this.responseType; if (rt === '' || rt === 'text') record('xhr', k, this.responseText); else if (rt === 'arraybuffer') record('xhr', k, this.response); else if (rt === 'json') record('xhr', k, JSON.stringify(this.response)); else if (rt === 'blob') record('xhr', k, this.response); } catch (e) { /* 空 */ } });
@@ -174,7 +177,7 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.59'; // 要和上面的 @version 一致
+  const VER = '7.60'; // 要和上面的 @version 一致
   const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
@@ -2718,6 +2721,7 @@ function ttfillMain() {
         <label class="field" style="width:86px"><span>${L('回覆時間(分)', 'Reply window (min)')}</span><input class="inp" type="text" inputmode="decimal" id="ttf-livemins"></label>
       </div>
       <button class="btn primary block big" id="ttf-livego"></button>
+      <div class="catcard hide" id="ttf-board"></div>
       <div class="btnrow" title="${L('評論大窗（給主播看）：可拖到第二個螢幕或全螢幕，設定都在窗口上方', 'Big comment window for the host — drag to a second screen; settings are at the top of the window')}">
         <button class="btn dark" id="ttf-feedwin">${L('⧉ 彈出評論窗', '⧉ Pop out comments')}</button>
         <button class="btn ghost" id="ttf-feedpip">${L('📌 置頂小窗', '📌 Always-on-top')}</button>
@@ -3512,10 +3516,77 @@ function ttfillMain() {
   function paintBg() {
     const el = $('ttf-bg'); if (!el) return;
     el.classList.toggle('hide', !teamOn());
-    el.innerHTML = bg.ok ? `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>${bg.v < 1.1 ? `<div><a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('更新後台同步元件（舊版不會同步拍賣設定）', 'Update background sync (this version does not sync auction settings)')}</a></div>` : ''}`
+    el.innerHTML = bg.ok ? `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>${bg.v < 1.2 ? `<div><a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('更新後台同步元件（有新功能）', 'Update background sync (new features)')}</a></div>` : ''}`
       : bg.on ? `<span class="meta" style="white-space:normal">${L('後台同步已安裝。按一次「同步」登入，之後就不會再有視窗。', 'Background sync is installed. Press Sync once to log in; no window after that.')}</span>`
         : `<a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('安裝後台同步（不再彈出視窗，自動更新）', 'Install background sync (no pop-up window, updates by itself)')}</a>`;
   }
+  /* ===== 直播總覽（內部功能）：把這個直播間畫面上的官方數字送到伺服器，live-board.html 一次看所有直播間 =====
+     用 TikTok 的 Room ID 分辨直播間。幾台電腦開同一間：由其中一台上傳，它停了才由另一台接手，所以不會重複計算。只傳數字，不傳客人名字。 */
+  const numOf = (t) => { const m = String(t || '').replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i); return m && Number.isFinite(+m[1]) ? +m[1] * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1) : null; };
+  function statOf(re) { // LIVE analytics：標題下面那一行的數字
+    for (const e of leafText(document.body, re)) {
+      let b = e;
+      for (let i = 0; i < 4 && b; i++, b = b.parentElement) {
+        const ls = (b.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean), k = ls.findIndex((x) => re.test(x));
+        if (k >= 0 && ls[k + 1]) { if (/^\$?\s*[\d.,]+\s*[KMB]?\s*%?s?$/i.test(ls[k + 1])) return numOf(ls[k + 1]); break; }
+      }
+    }
+    return null;
+  }
+  // 場次名稱：看畫面上 listing 名稱結尾的「PT3 - 1228」（最多的那個），沒有才用小助手的場次欄位
+  function boardPt(start) {
+    const ok = [ymd(start).slice(4), ymd(Date.now()).slice(4)], n = {};
+    for (const e of leafText(document.body, SES_RE)) { const m = SES_RE.exec(e.textContent.trim()); if (m && ok.includes(m[2].padStart(4, '0'))) { const k = m[1].replace(/\s+/g, '').toUpperCase(); n[k] = (n[k] || 0) + 1; } }
+    const b = Object.entries(n).sort((x, y) => y[1] - x[1])[0]; return b ? b[0] : logPt();
+  }
+  const board = { id: '', src: '', start: 0, next: 0, msg: '', cls: '', hoverAt: 0, busy: false };
+  function liveClock() { // 上方的直播時長 02:22:10
+    const e = leafText(document.body, /^\d{1,3}:\d{2}:\d{2}$/).find((x) => x.getBoundingClientRect().top < 160); if (!e) return null;
+    const [h, m, sec] = e.textContent.trim().split(':').map(Number); return { e, ms: ((h * 60 + m) * 60 + sec) * 1000 };
+  }
+  const tipRoom = () => { const e = xp("//*[contains(text(),'Room ID')]").find((x) => !inPanel(x)); if (!e) return ''; let b = e; for (let i = 0; i < 3 && b; i++, b = b.parentElement) { const m = /Room ID:?\s*(\d{15,21})/.exec(b.textContent || ''); if (m) return m[1]; } return ''; };
+  async function findRoom(ck) {
+    const t = tipRoom(); if (t) { board.id = t; board.src = 'tip'; return; }
+    if (board.id) return;
+    const n = window.__ttNet && window.__ttNet.room; if (n) { board.id = n; board.src = 'net'; return; }
+    if (Date.now() - board.hoverAt < 10 * 60000) return; // 讀不到才用這個方法：像滑鼠移上去一樣，讓 TikTok 顯示 Room ID 再收起來
+    board.hoverAt = Date.now();
+    const fire = (types) => { for (let e = ck.e, i = 0; e && i < 3; i++, e = e.parentElement) for (const x of types) e.dispatchEvent(new MouseEvent(x, { bubbles: x !== 'mouseenter' && x !== 'mouseleave', view: window })); };
+    fire(['mouseover', 'mouseenter', 'mousemove']);
+    const id = await waitFor(() => tipRoom() || null, 1500, 150); fire(['mouseout', 'mouseleave']);
+    if (id) { board.id = id; board.src = 'tip'; }
+  }
+  function boardSay(t, c) { board.msg = t; board.cls = c || ''; paintBoard(); }
+  function paintBoard() {
+    const el = $('ttf-board'); if (!el) return; el.classList.toggle('hide', !teamOn()); if (!teamOn()) return;
+    const o = state.libUrl || state.teamUrl || '';
+    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div>`;
+  }
+  async function boardTick() {
+    if (!teamOn() || board.busy || Date.now() < board.next) return;
+    if (!bg.ok || bg.v < 1.2) { board.next = Date.now() + 15000; return boardSay(bg.on && bg.ok ? L('請把後台同步元件更新到 1.2', 'Update the background sync helper to 1.2') : L('要先安裝後台同步元件並登入（在「商品庫」）', 'Install the background sync helper and log in first (Library tab)')); }
+    board.busy = true;
+    try {
+      board.next = Date.now() + 60000;
+      const ck = liveClock(); if (!ck) { board.id = ''; board.start = 0; if (window.__ttNet) window.__ttNet.room = ''; board.next = Date.now() + 20000; return boardSay(L('等直播開始', 'Waiting for a LIVE')); }
+      const start = Date.now() - ck.ms;
+      if (board.start && start - board.start > 120000) { board.id = ''; board.hoverAt = 0; if (window.__ttNet) window.__ttNet.room = ''; } // 換了一場直播
+      board.start = start;
+      await findRoom(ck);
+      if (!board.id) { board.next = Date.now() + 20000; return boardSay(L('讀不到 Room ID：請把滑鼠移到上方的直播時間一下', 'Room ID not found — hover over the LIVE timer at the top')); }
+      const gmv = statOf(/^(attributed\s+)?gmv$/i); if (gmv == null) return boardSay(L('讀不到 GMV：請在畫面上顯示 LIVE analytics', 'GMV not found — show LIVE analytics on this page'));
+      try { const k = 'ttf_board_' + board.id, l = JSON.parse(localStorage.getItem(k) || '{}'); if (l.t && l.p !== pageId && Date.now() - l.t < 90000) return boardSay(L('這台電腦的另一個分頁正在上傳', 'Another tab on this computer is uploading')); localStorage.setItem(k, JSON.stringify({ t: Date.now(), p: pageId })); } catch (e) { /* 空 */ }
+      const od = live.on ? live.orders.filter((o) => o.at >= start - 60000) : [], ff = od.filter((o) => o.payFail && !o.paid), n = (x) => (x == null ? undefined : x);
+      const re = await bgAsk('room', { id: board.id, day: ymd(start), label: board.pt = boardPt(start), start, gmv, items: n(statOf(/^(attributed\s+)?items sold$/i)), viewers: n(statOf(/^current viewers$/i)), clicks: n(statOf(/^product clicks$/i)), ttr: n(statOf(/^tap-through rate$/i)),
+        ...(live.on ? { buyers: new Set(od.filter((o) => o.paid).map((o) => strictKey(o.winner))).size, failN: ff.length, failAmt: Math.round(ff.reduce((a, o) => a + (numOf(o.price) || 0), 0) * 100) / 100 } : {}) });
+      if (re.role === 'follow') { board.next = Date.now() + 120000; boardSay(L(`另一台電腦正在上傳這個直播間（…${board.id.slice(-4)}）`, `Another computer is uploading this room (…${board.id.slice(-4)})`)); }
+      else boardSay(`${board.pt} · $${gmv.toLocaleString('en-US')} · …${board.id.slice(-4)} · ${L('已更新', 'updated')} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+    } catch (e) { LOG('直播總覽', e); boardSay(L('上傳失敗，會自動再試：', 'Upload failed, will retry: ') + ((e && e.message) || e)); }
+    finally { board.busy = false; }
+  }
+  const pageId = Math.random().toString(36).slice(2);
+  setInterval(() => { try { boardTick(); } catch (e) { LOG('直播總覽', e); } }, 5000);
+
   // 每 2 分鐘問一次伺服器「有沒有變動」（只讀一筆）；有變動才真的同步。同一台電腦只有一個分頁會做；上架中或正在編輯時不做
   let bgNext = 0;
   setInterval(async () => {
@@ -3662,7 +3733,7 @@ function ttfillMain() {
     try { const st = loadState(); if (!Array.isArray(st.lib)) return; const sel = new Set(state.lib.filter((x) => x.sel).map((x) => x.id)); state.lib = st.lib.map((x) => ({ ...x, sel: sel.has(x.id) })); state.imgs = st.imgs || state.imgs; state.libDel = st.libDel; state.libDirty = st.libDirty; if (!editing) renderLib(); } catch (x) { LOG('重讀商品庫', x); }
   });
   function teamInit() {
-    const syncShow = () => { for (const i of ['ttf-syncrow', 'ttf-sync2']) if ($(i)) $(i).classList.toggle('hide', !teamOn()); if ($('ttf-synclock')) $('ttf-synclock').classList.toggle('hide', teamOn()); paintBg(); bgHello(); };
+    const syncShow = () => { for (const i of ['ttf-syncrow', 'ttf-sync2']) if ($(i)) $(i).classList.toggle('hide', !teamOn()); if ($('ttf-synclock')) $('ttf-synclock').classList.toggle('hide', teamOn()); paintBg(); paintBoard(); bgHello(); };
     syncShow(); for (const i of ['ttf-sync', 'ttf-sync2']) if ($(i)) $(i).onclick = () => libSync(null);
     if (teamOn() && state.libDirty && !syncBusy) for (const i of ['ttf-syncmsg', 'ttf-syncmsg2']) { const el = $(i); if (el) { el.textContent = L('有修改還沒存到伺服器，請按「同步」', 'Some changes are not on the server yet — press Sync'); el.className = 'msg warn'; } }
     if ($('ttf-syncgo')) $('ttf-syncgo').onclick = async () => { const i = $('ttf-syncpw'), ok = await teamUnlock(i.value); i.value = ''; if (ok) { syncShow(); teamInit(); paintLogs(); } else i.placeholder = L('密碼不對', 'Wrong password'); };

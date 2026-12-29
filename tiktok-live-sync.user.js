@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Live小助手 · 後台同步
 // @namespace    bunnyle.tiktok.live.sync
-// @version      1.1
+// @version      1.2
 // @description  讓 TikTok Live小助手在後台同步商品庫，不用彈出視窗。只負責連線，不會讀取或改動 TikTok 頁面。
 // @author       Lok
 // @match        https://shop.tiktok.com/streamer/live/*
@@ -24,7 +24,7 @@
    - 之後小助手用 postMessage 請它讀寫商品庫（tk/__lib）和圖片（tk/__limg_…），不碰其他資料。 */
 (function () {
   'use strict';
-  const VER = '1.1', send = (m) => window.postMessage(m, location.origin);
+  const VER = '1.2', send = (m) => window.postMessage(m, location.origin);
 
   /* ---------- 同步頁：取得登入憑證 ---------- */
   if (/\.netlify\.app$/.test(location.hostname)) {
@@ -76,7 +76,7 @@
   };
   const enc = (v) => (typeof v === 'string' ? { stringValue: v } : typeof v === 'boolean' ? { booleanValue: v } : typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }) : v == null ? { nullValue: null } : { mapValue: { fields: encF(v) } });
   const encF = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, enc(v)]));
-  const dec = (v) => ('stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? +v.doubleValue : 'mapValue' in v ? decF(v.mapValue.fields) : null);
+  const dec = (v) => ('stringValue' in v ? v.stringValue : 'booleanValue' in v ? v.booleanValue : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? +v.doubleValue : 'timestampValue' in v ? Date.parse(v.timestampValue) : 'mapValue' in v ? decF(v.mapValue.fields) : null);
   const decF = (f) => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, dec(v)]));
   const root = () => `projects/${cred().project}/databases/(default)/documents`;
   const bad = (r) => new Error(r.s === 403 ? '這個帳號沒有寫入權限，或資料庫規則不允許' : r.s === 429 ? '今天的資料庫用量已滿' : `伺服器出錯（${r.s}${r.j && r.j.error ? ' ' + (r.j.error.status || '') : ''}）`);
@@ -97,7 +97,22 @@
   const item = (v) => { const o = { name: txt(v.name, 300) }; for (const f of F) o[f] = txt(v[f], 300); o.battery = !!v.battery; o.mt = +v.mt || Date.now(); o.sha = /^[0-9a-f]{64}$/.test(v.sha || '') ? v.sha : ''; return o; };
   const keyOf = async (name) => { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(name).replace(/\s*-\s*\{PT\}\s*-\s*\{DATE\}\s*$/, '').replace(/[*＊]/g, '').replace(/\s+/g, ' ').trim().toLowerCase())); return 'k' + [...new Uint8Array(h)].slice(0, 12).map((x) => x.toString(16).padStart(2, '0')).join(''); };
   const sha = (h) => { if (!/^[0-9a-f]{64}$/.test(h || '')) throw new Error('圖片編號不對'); return h; };
+  let ME = GM_getValue('me', ''); if (!ME) { ME = Math.random().toString(36).slice(2, 12); GM_setValue('me', ME); }
+  const seen = {};
   const OPS = {
+    /* 直播總覽：tk/__board_<開播日期> 一份文件，裡面每個 Room ID 一格。
+       別台電腦正在上傳同一間就不寫；它超過 150 秒沒有更新才接手（只看「有沒有變」，不比對兩台電腦的時鐘） */
+    async room(d) {
+      if (!/^\d{15,21}$/.test(d.id || '') || !/^\d{8}$/.test(d.day || '') || !Number.isFinite(d.gmv)) throw new Error('直播間資料不對');
+      const k = 'r' + d.id, path = 'tk/__board_' + d.day, x = await get(path, 'rooms.' + k), cur = x && x.d.rooms && x.d.rooms[k];
+      if (cur && cur.by !== ME) { const s = seen[k]; if (!s || s.seq !== cur.seq) { seen[k] = { seq: cur.seq, t: Date.now() }; return { role: 'follow' }; } if (Date.now() - s.t < 150000) return { role: 'follow' }; }
+      const o = { id: d.id, label: txt(d.label, 40), start: Math.round(+d.start || 0), by: ME, seq: Math.random().toString(36).slice(2) };
+      if (cur && cur.start) o.start = cur.start;
+      for (const f of ['gmv', 'items', 'viewers', 'clicks', 'ttr', 'buyers', 'failN', 'failAmt']) if (Number.isFinite(d[f])) o[f] = d[f];
+      const m = 'm' + Math.floor(Date.now() / 300000), mask = Object.keys(o).map((f) => `rooms.${k}.${f}`).concat(`rooms.${k}.hist.${m}`, 'board'); // 每 5 分鐘留一點，用來算每小時
+      await commit([{ update: { name: root() + '/' + path, fields: encF({ board: d.day, rooms: { [k]: { ...o, hist: { [m]: txt(d.gmv + '|' + (o.items || 0) + '|' + Date.now(), 60) } } } }) }, updateMask: { fieldPaths: mask }, updateTransforms: [{ fieldPath: `rooms.${k}.srv`, setToServerValue: 'REQUEST_TIME' }] }]);
+      return { role: 'lead' };
+    },
     async peek() { const x = await get('tk/__lib', 'upAt'); return { upAt: x ? x.d.upAt || 0 : 0 }; },
     async get() { const x = await get('tk/__lib'); return x ? { items: x.d.items || {}, del: x.d.del || {}, upAt: x.d.upAt || 0 } : { items: {}, del: {}, upAt: 0 }; },
     async put(d) {
