@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.62
+// @version      7.63
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -177,7 +177,7 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.62'; // 要和上面的 @version 一致
+  const VER = '7.63'; // 要和上面的 @version 一致
   const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉", "觀": "观"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
@@ -2553,8 +2553,14 @@ function ttfillMain() {
     .ac b{color:var(--accent);font-weight:650}
     .ac .path{color:var(--muted)}
     .ac .none{color:var(--muted);cursor:default}
-    .list.tall{max-height:clamp(120px,34vh,300px)}
+    .list.tall{max-height:clamp(120px,44vh,400px)}
     .aucrow{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px}.aucrow select.inp{padding:0 6px}
+    .fold{border:.5px solid var(--line);border-radius:12px;background:rgba(255,255,255,.72);margin:8px 0 0}
+    .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 11px;font-size:12px;font-weight:600}.fold>summary::-webkit-details-marker{display:none}
+    .fold>summary span{flex:1;min-width:0;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+    .fold>summary:after{content:'';width:6px;height:6px;border-right:1.5px solid #86868b;border-bottom:1.5px solid #86868b;transform:rotate(45deg) translate(-2px,-1px);flex:none;transition:transform .15s}.fold[open]>summary:after{transform:rotate(225deg) translate(-2px,-1px)}
+    .fold>.in{padding:2px 11px 11px}
+    .lmenu{display:flex;gap:5px;margin-top:8px}.lmenu button{flex:1;min-width:0;border:0;border-radius:9px;padding:7px 2px;font:inherit;font-size:12px;background:rgba(120,120,128,.12);color:inherit;cursor:pointer;white-space:nowrap}.lmenu button.on{background:var(--accent);color:#fff}
     .stick{position:sticky;bottom:-14px;z-index:3;margin:0 -14px -14px;padding:8px 14px 12px;background:#f8f8fa;border-top:.5px solid var(--line)}
     .stick .btn{margin:0}
     .syncf{border-top:.5px solid var(--line);padding:8px 0;font-size:12px}.syncf b{display:block;font-weight:600}
@@ -2678,15 +2684,16 @@ function ttfillMain() {
     <div class="bd" id="tab-go">
       <div id="view-setup">
         <div class="frow" id="ttf-fieldrow"></div>
-        <div class="sec" style="margin:8px 0 4px">${L('拍賣設定（所有商品的預設）', 'LIVE auction settings (default for all)')}</div>
+        <details class="fold"><summary>${L('拍賣設定', 'Auction settings')}<span id="ttf-aucsum"></span></summary><div class="in">
         <div class="aucrow">
           <label class="field"><span>${L('起拍價 $', 'Starting bid $')}</span><input class="inp" type="text" inputmode="decimal" id="ttf-abid"></label>
           <label class="field"><span>${L('時長', 'Duration')}</span><select class="inp" id="ttf-adur"></select></label>
           <label class="field"><span>${L('競標方式', 'Format')}</span><select class="inp" id="ttf-afmt"></select></label>
-        </div>
-        <div class="sec" style="margin:8px 0 4px">${L('名稱格式（拖動調整順序）', 'Name format (drag to reorder)')}</div>
+        </div><div class="hint">${L('這是所有商品的預設。個別商品可以在「商品庫」另外設定。', 'Default for all products. Each product can have its own in the Library.')}</div></div></details>
+        <details class="fold"><summary>${L('名稱格式', 'Name format')}<span id="ttf-fmtsum"></span></summary><div class="in">
+        <div class="hint" style="margin-top:0">${L('拖動調整順序', 'Drag to reorder')}</div>
         <div class="els" id="ttf-els"></div>
-        <div class="fmtprev" id="ttf-fmtprev"></div>
+        <div class="fmtprev" id="ttf-fmtprev"></div></div></details>
         <div class="sec">${L('商品', 'Products')} <span class="grow" id="ttf-selcount"></span><button class="link hide" id="ttf-sync2">${L('🔄 同步', '🔄 Sync')}</button><button class="link" id="ttf-all">${L('全選', 'All')}</button><button class="link" id="ttf-none">${L('清空', 'None')}</button></div>
         <input class="inp search" type="text" id="ttf-q" placeholder="${L('搜尋商品…', 'Search products…')}">
         <div class="msg" id="ttf-syncmsg2"></div>
@@ -2721,6 +2728,7 @@ function ttfillMain() {
         <label class="field" style="width:86px"><span>${L('回覆時間(分)', 'Reply window (min)')}</span><input class="inp" type="text" inputmode="decimal" id="ttf-livemins"></label>
       </div>
       <button class="btn primary block big" id="ttf-livego"></button>
+      <div class="catcard" id="ttf-synclock"><div class="nm">${L('🔒 內部功能：直播總覽、商品庫同步', '🔒 Internal: live overview, library sync')}</div><div class="btnrow"><input class="inp" type="password" id="ttf-syncpw" placeholder="${L('內部密碼（這台只需一次）', 'Internal password (once per computer)')}" style="flex:1"><button class="btn ghost" id="ttf-syncgo">${L('解鎖', 'Unlock')}</button></div></div>
       <div class="catcard hide" id="ttf-board"></div>
       <div class="btnrow" title="${L('評論大窗（給主播看）：可拖到第二個螢幕或全螢幕，設定都在窗口上方', 'Big comment window for the host — drag to a second screen; settings are at the top of the window')}">
         <button class="btn dark" id="ttf-feedwin">${L('⧉ 彈出評論窗', '⧉ Pop out comments')}</button>
@@ -2772,7 +2780,8 @@ function ttfillMain() {
 
     <div class="bd hide" id="tab-lib">
       <button class="btn primary block" id="ttf-add" style="margin-top:4px">${L('＋ 新增商品', '＋ Add product')}</button>
-      <div class="catcard">
+      <div class="lmenu" id="ttf-lmenu"><button data-p="bk">${L('備份', 'Backup')}</button><button data-p="sync">${L('同步', 'Sync')}</button><button data-p="cat">${L('類目庫', 'Categories')}</button><button data-p="img">${L('圖片庫', 'Images')}</button><button data-p="diag">${L('診斷', 'Tools')}</button></div>
+      <div class="catcard hide" data-panel="bk">
         <div class="top"><div class="grow"><div class="nm">${L('商品庫備份（含圖片）', 'Library backup (with images)')}</div><div class="meta" id="ttf-bkinfo"></div></div></div>
         <div class="btnrow">
           <button class="btn dark" id="ttf-fullexp">${L('⬇ 下載商品庫', '⬇ Download library')}</button>
@@ -2781,15 +2790,14 @@ function ttfillMain() {
         <div class="hint">${L('一個檔案包含商品、圖片、類目庫和設定。在另一台電腦按「匯入商品庫」選這個檔案；已有的商品會更新、圖片和類目已有的會跳過，不會重複。', 'One file with products, images, categories and settings. On another computer press “Import library” and pick it; existing products are updated and existing images/categories skipped — nothing is duplicated.')}</div>
         <div class="msg" id="ttf-bkmsg"></div>
       </div>
-      <div class="catcard" id="ttf-syncbox">
+      <div class="catcard hide" id="ttf-syncbox" data-panel="sync">
         <div class="top"><div class="grow"><div class="nm">${L('商品庫同步（所有電腦共用）', 'Library sync (all computers)')}</div><div class="meta" style="white-space:normal">${L('在任何一台新增、修改或刪除，會存到伺服器，其他電腦跟著更新，不用下載檔案再匯入。', 'Add, edit or delete on any computer: it is saved to the server and the other computers follow — no file to download and import.')}</div></div></div>
-        <div class="btnrow" id="ttf-synclock"><input class="inp" type="password" id="ttf-syncpw" placeholder="${L('內部密碼（這台只需一次）', 'Internal password (once per computer)')}" style="flex:1"><button class="btn ghost" id="ttf-syncgo">${L('解鎖', 'Unlock')}</button></div>
+        <div class="hint" id="ttf-synchint">${L('請先到「直播檢測」輸入內部密碼解鎖。', 'Unlock with the internal password in the Live tab first.')}</div>
         <div class="btnrow" id="ttf-syncrow"><button class="btn dark" id="ttf-sync">${L('🔄 同步商品庫', '🔄 Sync library')}</button></div>
-        <div id="ttf-bg" class="hide" style="margin-top:8px"></div>
         <div class="msg" id="ttf-syncmsg"></div>
         <div id="ttf-syncdiff"></div>
       </div>
-      <div class="catcard">
+      <div class="catcard hide" data-panel="cat">
         <div class="top"><div class="grow"><div class="nm">${L('TikTok 類目庫', 'TikTok category list')}</div><div class="meta" id="ttf-catinfo"></div></div></div>
         <div class="btnrow">
           <button class="btn dark" id="ttf-catup">${L('讀取 / 更新', 'Read / update')}</button>
@@ -2803,7 +2811,7 @@ function ttfillMain() {
         </div>
         <div class="msg" id="ttf-catmsg"></div>
       </div>
-      <div class="catcard">
+      <div class="catcard hide" data-panel="img">
         <div class="top"><div class="grow"><div class="nm">${L('圖片庫', 'Image library')}</div>
           <div class="meta">${L('類目要求圖片、商品又沒指定圖片時，會用 ★ 預設圖片。', 'When a category requires an image and the product has none, the ★ default image is used.')}</div></div></div>
         <div class="gallery" id="ttf-gal"></div>
@@ -2811,13 +2819,12 @@ function ttfillMain() {
         <input type="file" id="ttf-imgfile" accept="image/*" multiple style="display:none">
         <div class="msg" id="ttf-imgmsg"></div>
       </div>
-      <details class="tools">
-        <summary>${L('診斷 · 工具', 'Diagnostics · Tools')}</summary>
-        <div class="in">
+      <div class="catcard hide" data-panel="diag">
+        <div>
           <textarea id="ttf-in" readonly placeholder="${L('診斷結果會顯示在這裡，全選複製後貼給 Claude', 'Diagnostics show up here — select all, copy and paste them to Claude')}"></textarea>
           <div class="btnrow"><button class="btn ghost" id="ttf-diag">${L('診斷', 'Diagnose')}</button></div>
         </div>
-      </details>
+      </div>
       <div class="msg" id="ttf-libmsg"></div>
       <input type="file" id="ttf-file" accept=".json,application/json" style="display:none">
       <input class="inp search" type="text" id="ttf-lq" placeholder="${L('搜尋商品庫…', 'Search library…')}" style="margin-top:10px">
@@ -2936,7 +2943,8 @@ function ttfillMain() {
   function paintAuc() {
     const g = aucGlobal(), b = $('ttf-abid'), d = $('ttf-adur'), f = $('ttf-afmt'); if (!b) return;
     b.value = g.bid; d.innerHTML = aucOpts(AUC_DUR, g.dur, (v) => v + 's'); f.innerHTML = aucOpts(AUC_FMT, g.fmt, fmtOpt);
-    const save = (k, v) => { state.auc = { ...aucGlobal(), [k]: v }; saveState(); };
+    const sum = () => { const x = aucGlobal(), e = $('ttf-aucsum'); if (e) e.textContent = `$${x.bid} · ${x.dur}s · ${fmtTxt(x.fmt)}`; }; sum();
+    const save = (k, v) => { state.auc = { ...aucGlobal(), [k]: v }; saveState(); sum(); };
     b.onchange = () => { const v = b.value.trim().replace(/^\$/, '') || AUC_DEF.bid; if (!/^\d+(\.\d{1,2})?$/.test(v) || !(+v > 0)) { b.value = aucGlobal().bid; return; } b.value = v; save('bid', v); };
     d.onchange = () => save('dur', d.value); f.onchange = () => save('fmt', f.value);
   }
@@ -3026,6 +3034,7 @@ function ttfillMain() {
     const el = $('ttf-fmtprev'); if (!el) return;
     const it = state.lib.find((x) => x.sel) || state.lib[0];
     el.textContent = L('預覽：', 'Preview: ') + applyTpl(it ? it.name : '(Shoes) item Shown on Screen - No Cancellation');
+    { const m = $('ttf-fmtsum'); if (m) m.textContent = el.textContent.replace(/^[^:：]{0,6}[:：]\s*/, ''); }
   }
   function renderPick() {
     const box = $('ttf-pick');
@@ -3525,10 +3534,7 @@ function ttfillMain() {
       + note(L('會打開 Tampermonkey 的頁面，按「安裝」。完成後重新整理這個 TikTok 頁面才生效；', 'Opens the Tampermonkey page — press Install, then reload this TikTok page; ') + `<b>${L('直播中請先不要重新整理。', 'do not reload during a LIVE.')}</b>`);
   }
   function bgFill(el) { el.innerHTML = bgBox(); const b = el.querySelector('[data-bglogin]'); if (b) b.onclick = () => libSync(null); }
-  function paintBg() {
-    const el = $('ttf-bg'); if (el) { el.classList.toggle('hide', !teamOn()); bgFill(el); }
-    paintBoard();
-  }
+  const paintBg = () => paintBoard(); // 後台同步的狀態都放在「直播檢測」的直播總覽裡
   /* ===== 直播總覽（內部功能）：把這個直播間畫面上的官方數字送到伺服器，live-board.html 一次看所有直播間 =====
      用 TikTok 的 Room ID 分辨直播間。幾台電腦開同一間：由其中一台上傳，它停了才由另一台接手，所以不會重複計算。只傳數字，不傳客人名字。 */
   const numOf = (t) => { const m = String(t || '').replace(/,/g, '').match(/([\d.]+)\s*([KMB])?/i); return m && Number.isFinite(+m[1]) ? +m[1] * ({ k: 1e3, m: 1e6, b: 1e9 }[(m[2] || '').toLowerCase()] || 1) : null; };
@@ -3554,8 +3560,13 @@ function ttfillMain() {
     const [h, m, sec] = e.textContent.trim().split(':').map(Number); return { e, ms: ((h * 60 + m) * 60 + sec) * 1000 };
   }
   const tipRoom = () => { const e = xp("//*[contains(text(),'Room ID')]").find((x) => !inPanel(x)); if (!e) return ''; let b = e; for (let i = 0; i < 3 && b; i++, b = b.parentElement) { const m = /Room ID:?\s*(\d{15,21})/.exec(b.textContent || ''); if (m) return m[1]; } return ''; };
+  // 右上角「LIVE dashboard」的連結裡就有 Room ID
+  function dashLink() {
+    for (const a of document.querySelectorAll('a[href*="room_id="]')) { if (inPanel(a)) continue; try { const u = new URL(a.href, location.href), id = u.searchParams.get('room_id'); if (u.origin === location.origin && u.pathname.startsWith('/workbench/live/') && /^\d{15,21}$/.test(id || '')) return { id, href: u.href }; } catch (e) { /* 空 */ } }
+    return null;
+  }
   async function findRoom(ck) {
-    const t = tipRoom(); if (t) { board.id = t; board.src = 'tip'; return; }
+    const t = (dashLink() || {}).id || tipRoom(); if (t) { board.id = t; board.src = 'tip'; return; }
     if (board.id) return;
     const n = window.__ttNet && window.__ttNet.room; if (n) { board.id = n; board.src = 'net'; return; }
     if (Date.now() - board.hoverAt < 10 * 60000) return; // 讀不到才用這個方法：像滑鼠移上去一樣，讓 TikTok 顯示 Room ID 再收起來
@@ -3565,8 +3576,9 @@ function ttfillMain() {
     const id = await waitFor(() => tipRoom() || null, 1500, 150); fire(['mouseout', 'mouseleave']);
     if (id) { board.id = id; board.src = 'tip'; }
   }
-  /* 後台讀 LIVE dashboard（同一個網站，所以不用打開分頁）：每 10 分鐘在看不見的框裡載入一次，讀完馬上移除，大約 10–30 秒。
+  /* 後台讀 LIVE dashboard（同一個網站，所以不用打開分頁）：每隔一段時間（可以自己選）在看不見的框裡載入一次，讀完馬上移除，大約 10–45 秒。
      保護：sandbox 不准它帶走直播頁面、不准開視窗或彈出提示；影片一律靜音並暫停。連續兩次讀不到就停用，不會一直重試。 */
+  const dashEvery = () => (state.boardEvery >= 3 ? state.boardEvery : 10); // 分鐘
   const dash = { next: 0, bad: 0, busy: false, data: null, room: '', at: 0, msg: '' };
   const secOf = (t) => { const m = /^(?:(\d+)\s*h\w*\s*)?(?:(\d+)\s*m\w*\s*)?(?:(\d+(?:\.\d+)?)\s*s\w*)?/i.exec(String(t).trim()); return m && (m[1] || m[2] || m[3]) ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : null; };
   function dashParse(doc) {
@@ -3585,37 +3597,51 @@ function ttfillMain() {
     return o;
   }
   async function dashRead(room) {
-    dash.busy = true; let f, iv;
+    dash.busy = true; paintBoard(); let f, iv;
     try {
       f = document.createElement('iframe');
       f.setAttribute('sandbox', 'allow-scripts allow-same-origin'); f.setAttribute('allow', "autoplay 'none'; camera 'none'; microphone 'none'; fullscreen 'none'");
       f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.inert = true;
-      f.style.cssText = 'position:fixed;left:-4000px;top:0;width:1440px;height:900px;border:0;opacity:0;pointer-events:none;z-index:-1';
-      f.src = location.origin + '/workbench/live/overview?room_id=' + room + '&region=us';
+      f.style.cssText = 'position:fixed;left:0;top:0;width:1440px;height:900px;border:0;opacity:0;pointer-events:none;z-index:-2147483647';
+      const lk = dashLink(); f.src = lk && lk.id === room ? lk.href : location.origin + '/workbench/live/overview?room_id=' + room + '&region=us';
       const quiet = () => { try { f.contentDocument.querySelectorAll('video,audio').forEach((v) => { v.muted = true; v.volume = 0; if (!v.paused) v.pause(); }); } catch (e) { /* 還沒好 */ } };
       document.body.appendChild(f); iv = setInterval(quiet, 150);
-      let got = null;
-      for (const t0 = Date.now(); Date.now() - t0 < 30000;) {
+      let got = null, info = '';
+      for (const t0 = Date.now(); Date.now() - t0 < 45000;) {
         await sleep(800); let d = null; try { d = f.contentDocument; } catch (e) { throw new Error(L('TikTok 不允許在後台讀取', 'TikTok does not allow reading it in the background')); }
-        if (!d || !d.body) continue; const o = dashParse(d);
+        if (!d) { info = L('TikTok 不允許在後台打開這個頁面', 'TikTok does not allow this page in the background'); continue; }
+        if (!d.body) continue; const o = dashParse(d); info = L('頁面打開了，但找不到數字', 'The page opened but the numbers were not found') + `（${String(d.title || '-').slice(0, 40)}，${(d.body.innerText || '').length} ${L('字', 'chars')}）`;
         if (o.imp != null && o.views != null) { if (got && got.imp === o.imp && got.views === o.views) { got = o; break; } got = o; } // 連續兩次一樣才算載入好
       }
-      if (!got) throw new Error(L('讀不到 LIVE dashboard', 'Could not read the LIVE dashboard'));
-      dash.data = got; dash.room = room; dash.at = Date.now(); dash.bad = 0; dash.msg = '';
+      if (!got) throw new Error(info || L('頁面沒有載入', 'The page did not load'));
+      dash.data = got; dash.room = room; dash.at = Date.now(); dash.bad = 0; dash.msg = ''; board.next = 0; // 馬上把新數字送出去
     } catch (e) { dash.bad++; dash.msg = (e && e.message) || String(e); LOG('LIVE dashboard', e); }
     finally { clearInterval(iv); if (f) { try { f.src = 'about:blank'; } catch (e) { /* 空 */ } f.remove(); } dash.busy = false; paintBoard(); }
   }
   function dashMaybe(room) {
     if (!state.boardFull || dash.busy || busy || dash.bad >= 2 || Date.now() < dash.next) return;
-    dash.next = Date.now() + 10 * 60000; dashRead(room);
+    dash.next = Date.now() + dashEvery() * 60000; dashRead(room);
   }
   function boardSay(t, c) { board.msg = t; board.cls = c || ''; paintBoard(); }
   function paintBoard() {
     const el = $('ttf-board'); if (!el) return; el.classList.toggle('hide', !teamOn()); if (!teamOn()) return;
-    const o = state.libUrl || state.teamUrl || '';
-    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div><label class="meta" style="display:flex;gap:7px;align-items:flex-start;margin-top:8px;white-space:normal;cursor:pointer"><input type="checkbox" data-full ${state.boardFull ? 'checked' : ''} style="margin:2px 0 0"><span>${L('在後台讀 LIVE dashboard（曝光、觀看、GPM、帳號名稱），每 10 分鐘一次', 'Read the LIVE dashboard in the background every 10 min (impressions, views, GPM, account)')}${state.boardFull ? `<br>${escapeHtml(dash.busy ? L('讀取中…', 'Reading…') : dash.bad >= 2 ? L('已停用：', 'Stopped: ') + dash.msg : dash.msg || (dash.at ? L('最後讀取 ', 'Last read ') + new Date(dash.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''))}` : ''}</span></label>${bgStep() ? '<div data-bg style="margin-top:8px"></div>' : ''}`;
-    const bx = el.querySelector('[data-bg]'); if (bx) bgFill(bx);
-    el.querySelector('[data-full]').onchange = (e) => { state.boardFull = e.target.checked; dash.bad = 0; dash.next = 0; dash.msg = ''; saveState(); paintBoard(); };
+    const o = state.libUrl || state.teamUrl || '', ready = !bgStep(), hm = (t) => new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const st = !state.boardFull ? '' : dash.busy ? L('讀取中，大約 10–45 秒…', 'Reading, about 10–45 s…') : dash.bad >= 2 ? L('讀不到，已停止自動讀取：', 'Automatic reading stopped: ') + dash.msg : dash.msg ? L('上次讀不到：', 'Last try failed: ') + dash.msg : dash.at ? L('最後讀取 ', 'Last read ') + hm(dash.at) : L('等直播開始', 'Waiting for a LIVE');
+    const h = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div><div data-bg style="margin-top:8px"></div>${ready ? `
+      <label class="meta" style="display:flex;gap:7px;align-items:center;margin-top:10px;white-space:normal;cursor:pointer"><input type="checkbox" data-full ${state.boardFull ? 'checked' : ''} style="margin:0"><span>${L('在後台讀 LIVE dashboard（曝光、觀看、GPM）', 'Read the LIVE dashboard in the background (impressions, views, GPM)')}</span></label>
+      ${state.boardFull ? `<div class="btnrow" style="align-items:center"><select class="inp" data-every style="flex:1" title="${L('多久讀一次', 'How often')}">${[3, 5, 10, 15, 30, 60].map((n) => `<option value="${n}" ${n === dashEvery() ? 'selected' : ''}>${L(`每 ${n} 分鐘`, `Every ${n} min`)}</option>`).join('')}</select><button class="btn ghost" data-now ${dash.busy ? 'disabled' : ''}>${L('立即讀取', 'Read now')}</button></div><div class="meta" style="white-space:normal;margin-top:5px">${escapeHtml(st)}</div>` : ''}` : ''}`;
+    if (el.__h === h) return; const f = el.getRootNode().activeElement; if (f && f.matches && f.matches('[data-every]') && el.contains(f)) return; // 正在選時間就先不重畫
+    el.__h = h; el.innerHTML = h; bgFill(el.querySelector('[data-bg]'));
+    const q = (x) => el.querySelector(x);
+    if (q('[data-full]')) q('[data-full]').onchange = (e) => { state.boardFull = e.target.checked; dash.bad = 0; dash.next = 0; dash.msg = ''; saveState(); paintBoard(); };
+    if (q('[data-every]')) q('[data-every]').onchange = (e) => { state.boardEvery = +e.target.value; dash.next = dash.at ? dash.at + dashEvery() * 60000 : 0; saveState(); e.target.blur(); paintBoard(); };
+    if (q('[data-now]')) q('[data-now]').onclick = async () => {
+      if (dash.busy) return; dash.bad = 0; dash.msg = '';
+      if (busy) { dash.msg = L('正在上架，等上架完再讀', 'Uploading listings — try again after it finishes'); return paintBoard(); }
+      if (!board.id) { board.next = 0; board.hoverAt = 0; await boardTick(); }
+      if (!board.id) { dash.msg = L('還沒找到直播間（要在直播中的頁面）', 'No LIVE room found (open the LIVE console while LIVE)'); return paintBoard(); }
+      dash.next = Date.now() + dashEvery() * 60000; dashRead(board.id);
+    };
   }
   async function boardTick() {
     if (!teamOn() || board.busy || Date.now() < board.next) return;
@@ -3776,7 +3802,8 @@ function ttfillMain() {
     finally { if (lk) lk.close(); syncBusy = false; btns(false); }
   }
   function paintDiff(left, mine, remote) {
-    const box = $('ttf-syncdiff'); if (!box) return; const N = LIB_N(); box.innerHTML = '';
+    const box = $('ttf-syncdiff'); if (!box) return; if (left.length) libPanel('sync', true); // 有要選的就自動展開
+    const N = LIB_N(); box.innerHTML = '';
     const bar = (keys, all) => { const d = document.createElement('div'); d.className = 'btnrow'; d.innerHTML = `<button class="btn ghost">${all ? L('全部用這台的', 'Use mine for all') : L('用這台的', 'Use mine')}</button><button class="btn ghost">${all ? L('全部用伺服器的', 'Use server for all') : L('用伺服器的', 'Use server')}</button>`; const [a, b] = d.children; a.onclick = () => libSync({ side: 'mine', keys }); b.onclick = () => libSync({ side: 'db', keys }); return d; };
     if (left.length > 1) box.appendChild(bar(left.map((d) => d.k), true));
     for (const d of left) {
@@ -3790,8 +3817,14 @@ function ttfillMain() {
     if (e.key !== 'ttf_libv') return;
     try { const st = loadState(); if (!Array.isArray(st.lib)) return; const sel = new Set(state.lib.filter((x) => x.sel).map((x) => x.id)); state.lib = st.lib.map((x) => ({ ...x, sel: sel.has(x.id) })); state.imgs = st.imgs || state.imgs; state.libDel = st.libDel; state.libDirty = st.libDirty; if (!editing) renderLib(); } catch (x) { LOG('重讀商品庫', x); }
   });
+  function libPanel(k, keep) { // 商品庫上方的小選單：一次只展開一個，再按一次收起
+    const m = $('ttf-lmenu'); if (!m) return; const cur = m.querySelector('.on'), was = cur && cur.dataset.p, next = was === k && !keep ? '' : k;
+    m.querySelectorAll('button').forEach((b) => { b.classList.toggle('on', b.dataset.p === next); b.setAttribute('aria-expanded', String(b.dataset.p === next)); });
+    $('tab-lib').querySelectorAll('[data-panel]').forEach((e) => e.classList.toggle('hide', e.dataset.panel !== next));
+  }
   function teamInit() {
-    const syncShow = () => { for (const i of ['ttf-syncrow', 'ttf-sync2']) if ($(i)) $(i).classList.toggle('hide', !teamOn()); if ($('ttf-synclock')) $('ttf-synclock').classList.toggle('hide', teamOn()); paintBg(); paintBoard(); bgHello(); };
+    if ($('ttf-lmenu')) $('ttf-lmenu').onclick = (e) => { const b = e.target.closest('button'); if (b) libPanel(b.dataset.p); };
+    const syncShow = () => { for (const i of ['ttf-syncrow', 'ttf-sync2']) if ($(i)) $(i).classList.toggle('hide', !teamOn()); for (const i of ['ttf-synclock', 'ttf-synchint']) if ($(i)) $(i).classList.toggle('hide', teamOn()); paintBg(); paintBoard(); bgHello(); };
     syncShow(); for (const i of ['ttf-sync', 'ttf-sync2']) if ($(i)) $(i).onclick = () => libSync(null);
     if (teamOn() && state.libDirty && !syncBusy) for (const i of ['ttf-syncmsg', 'ttf-syncmsg2']) { const el = $(i); if (el) { el.textContent = L('有修改還沒存到伺服器，請按「同步」', 'Some changes are not on the server yet — press Sync'); el.className = 'msg warn'; } }
     if ($('ttf-syncgo')) $('ttf-syncgo').onclick = async () => { const i = $('ttf-syncpw'), ok = await teamUnlock(i.value); i.value = ''; if (ok) { syncShow(); teamInit(); paintLogs(); } else i.placeholder = L('密碼不對', 'Wrong password'); };
