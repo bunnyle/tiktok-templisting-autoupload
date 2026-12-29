@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.60
+// @version      7.61
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -177,7 +177,7 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.60'; // 要和上面的 @version 一致
+  const VER = '7.61'; // 要和上面的 @version 一致
   const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
@@ -3513,12 +3513,21 @@ function ttfillMain() {
     window.postMessage({ ...data, type: 'ttfbg-ask', op, rid }, location.origin);
   });
   const bgHello = () => window.postMessage({ type: 'ttfbg-hello' }, location.origin);
+  const BG_NEED = 1.2; // 需要的後台元件版本
+  const bgStep = () => (!bg.on ? 'install' : bg.v < BG_NEED ? 'update' : !bg.ok ? 'login' : '');
+  // 一個按鈕帶你做下一步：安裝 → 重新整理 → 登入
+  function bgBox() {
+    const k = bgStep(); if (!k) return `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>`;
+    const link = (t) => `<a class="btn primary block" style="text-decoration:none;text-align:center" href="${BG_URL}" target="_blank" rel="noopener">${t}</a>`;
+    const note = (t) => `<div class="meta" style="white-space:normal;margin-top:6px">${t}</div>`;
+    if (k === 'login') return `<button class="btn primary block" data-bglogin>${L('登入後台同步', 'Log in to background sync')}</button>` + note(L('元件已安裝。登入一次就會記住，會短暫出現一個小視窗。', 'Installed. Log in once; a small window appears briefly.'));
+    return link(k === 'update' ? L('⬆ 更新後台同步元件', '⬆ Update background sync') : L('⬇ 安裝後台同步元件', '⬇ Install background sync'))
+      + note(L('會打開 Tampermonkey 的頁面，按「安裝」。完成後重新整理這個 TikTok 頁面才生效；', 'Opens the Tampermonkey page — press Install, then reload this TikTok page; ') + `<b>${L('直播中請先不要重新整理。', 'do not reload during a LIVE.')}</b>`);
+  }
+  function bgFill(el) { el.innerHTML = bgBox(); const b = el.querySelector('[data-bglogin]'); if (b) b.onclick = () => libSync(null); }
   function paintBg() {
-    const el = $('ttf-bg'); if (!el) return;
-    el.classList.toggle('hide', !teamOn());
-    el.innerHTML = bg.ok ? `<span class="tag t-ok">${L('後台自動同步中', 'Background sync on')}</span> <span class="meta">${escapeHtml(bg.user)}</span>${bg.v < 1.2 ? `<div><a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('更新後台同步元件（有新功能）', 'Update background sync (new features)')}</a></div>` : ''}`
-      : bg.on ? `<span class="meta" style="white-space:normal">${L('後台同步已安裝。按一次「同步」登入，之後就不會再有視窗。', 'Background sync is installed. Press Sync once to log in; no window after that.')}</span>`
-        : `<a class="link" href="${BG_URL}" target="_blank" rel="noopener">${L('安裝後台同步（不再彈出視窗，自動更新）', 'Install background sync (no pop-up window, updates by itself)')}</a>`;
+    const el = $('ttf-bg'); if (el) { el.classList.toggle('hide', !teamOn()); bgFill(el); }
+    paintBoard();
   }
   /* ===== 直播總覽（內部功能）：把這個直播間畫面上的官方數字送到伺服器，live-board.html 一次看所有直播間 =====
      用 TikTok 的 Room ID 分辨直播間。幾台電腦開同一間：由其中一台上傳，它停了才由另一台接手，所以不會重複計算。只傳數字，不傳客人名字。 */
@@ -3560,11 +3569,12 @@ function ttfillMain() {
   function paintBoard() {
     const el = $('ttf-board'); if (!el) return; el.classList.toggle('hide', !teamOn()); if (!teamOn()) return;
     const o = state.libUrl || state.teamUrl || '';
-    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div>`;
+    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div>${bgStep() ? '<div data-bg style="margin-top:8px"></div>' : ''}`;
+    const bx = el.querySelector('[data-bg]'); if (bx) bgFill(bx);
   }
   async function boardTick() {
     if (!teamOn() || board.busy || Date.now() < board.next) return;
-    if (!bg.ok || bg.v < 1.2) { board.next = Date.now() + 15000; return boardSay(bg.on && bg.ok ? L('請把後台同步元件更新到 1.2', 'Update the background sync helper to 1.2') : L('要先安裝後台同步元件並登入（在「商品庫」）', 'Install the background sync helper and log in first (Library tab)')); }
+    if (!bg.ok || bg.v < BG_NEED) { board.next = Date.now() + 15000; return boardSay(L('完成下面這一步就會開始上傳', 'Finish the step below to start uploading')); }
     board.busy = true;
     try {
       board.next = Date.now() + 60000;
