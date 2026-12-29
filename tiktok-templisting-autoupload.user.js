@@ -3,7 +3,7 @@
 // @namespace    lok.laliquidation
 // @author       Lok
 // @copyright    2026 Lok. All rights reserved.
-// @version      7.61
+// @version      7.62
 // @description  TikTok LIVE Manager：商品庫 + 一鍵自動上架 temporary listing（繁/简/EN）
 // @match        https://shop.tiktok.com/streamer/live/*
 // @updateURL    https://raw.githubusercontent.com/bunnyle/tiktok-templisting-autoupload/main/tiktok-templisting-autoupload.user.js
@@ -177,8 +177,8 @@ function ttfillMain() {
 
   /* ---------------- 語言 / Language ----------------
      L('繁體', 'English')：简体由繁體自動轉換 */
-  const VER = '7.61'; // 要和上面的 @version 一致
-  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉"};
+  const VER = '7.62'; // 要和上面的 @version 一致
+  const T2S = {"並": "并", "併": "并", "來": "来", "個": "个", "備": "备", "傳": "传", "價": "价", "儲": "储", "內": "内", "兩": "两", "別": "别", "刪": "删", "剛": "刚", "動": "动", "匯": "汇", "區": "区", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚴": "严", "圖": "图", "場": "场", "壓": "压", "夠": "够", "實": "实", "寫": "写", "寬": "宽", "尋": "寻", "對": "对", "層": "层", "帳": "帐", "帶": "带", "幟": "帜", "幾": "几", "庫": "库", "張": "张", "彈": "弹", "後": "后", "徑": "径", "從": "从", "態": "态", "憶": "忆", "應": "应", "掃": "扫", "換": "换", "擇": "择", "擊": "击", "擋": "挡", "據": "据", "擠": "挤", "擬": "拟", "敗": "败", "數": "数", "斷": "断", "於": "于", "時": "时", "暫": "暂", "會": "会", "東": "东", "桿": "杆", "條": "条", "構": "构", "標": "标", "樣": "样", "機": "机", "橫": "横", "檔": "档", "檢": "检", "欄": "栏", "歷": "历", "殘": "残", "殼": "壳", "氣": "气", "沒": "没", "淺": "浅", "測": "测", "準": "准", "濾": "滤", "瀏": "浏", "為": "为", "無": "无", "狀": "状", "獨": "独", "現": "现", "產": "产", "畫": "画", "當": "当", "發": "发", "監": "监", "盤": "盘", "確": "确", "碼": "码", "種": "种", "稱": "称", "穩": "稳", "簡": "简", "籤": "签", "紀": "纪", "約": "约", "紅": "红", "級": "级", "組": "组", "結": "结", "絕": "绝", "給": "给", "統": "统", "經": "经", "網": "网", "緊": "紧", "線": "线", "編": "编", "縮": "缩", "繼": "继", "續": "续", "腦": "脑", "腳": "脚", "舊": "旧", "蓋": "盖", "處": "处", "號": "号", "螢": "萤", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "見": "见", "視": "视", "覽": "览", "訂": "订", "計": "计", "訊": "讯", "記": "记", "設": "设", "許": "许", "診": "诊", "評": "评", "詢": "询", "試": "试", "話": "话", "該": "该", "認": "认", "語": "语", "誤": "误", "誰": "谁", "調": "调", "請": "请", "論": "论", "謂": "谓", "譯": "译", "議": "议", "讀": "读", "變": "变", "讓": "让", "讚": "赞", "貼": "贴", "資": "资", "賣": "卖", "較": "较", "載": "载", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "這": "这", "連": "连", "進": "进", "過": "过", "遠": "远", "遲": "迟", "選": "选", "還": "还", "邊": "边", "鈕": "钮", "鋰": "锂", "錄": "录", "錢": "钱", "錨": "锚", "錯": "错", "鍵": "键", "鎖": "锁", "鐘": "钟", "長": "长", "閃": "闪", "閉": "闭", "開": "开", "間": "间", "關": "关", "隨": "随", "雙": "双", "電": "电", "響": "响", "頁": "页", "頂": "顶", "項": "项", "預": "预", "領": "领", "頭": "头", "頻": "频", "題": "题", "顏": "颜", "類": "类", "顯": "显", "飾": "饰", "餘": "余", "馬": "马", "體": "体", "麵": "面", "點": "点", "齊": "齐", "綠": "绿", "競": "竞", "獲": "获", "滾": "滚", "雲": "云", "報": "报", "順": "顺", "圓": "圆", "須": "须", "費": "费", "鑰": "钥", "證": "证", "權": "权", "藍": "蓝", "膠": "胶", "達": "达", "離": "离", "簽": "签", "驗": "验", "風": "风", "買": "买", "絡": "络", "質": "质", "觸": "触", "強": "强", "範": "范", "義": "义", "與": "与", "優": "优", "兒": "儿", "佔": "占", "決": "决", "總": "总", "規": "规", "責": "责", "筆": "笔", "負": "负", "屬": "属", "說": "说", "卻": "却", "際": "际", "韓": "韩", "倉": "仓", "們": "们", "審": "审", "聲": "声", "節": "节", "頓": "顿", "紋": "纹", "則": "则", "訴": "诉", "觀": "观"};
   const T2S_PHRASES = [['搜尋', '搜索'], ['滑鼠', '鼠标'], ['資料', '数据'], ['點選', '点击'], ['全螢幕', '全屏'], ['螢幕', '屏幕']];
   const toHans = (t) => { let r = String(t); for (const [a, b] of T2S_PHRASES) r = r.split(a).join(b); return r.replace(/[\u3400-\u9fff]/g, (c) => T2S[c] || c); };
   let langOverride = null; // 評論窗可以用自己的語言
@@ -3513,7 +3513,7 @@ function ttfillMain() {
     window.postMessage({ ...data, type: 'ttfbg-ask', op, rid }, location.origin);
   });
   const bgHello = () => window.postMessage({ type: 'ttfbg-hello' }, location.origin);
-  const BG_NEED = 1.2; // 需要的後台元件版本
+  const BG_NEED = 1.3; // 需要的後台元件版本
   const bgStep = () => (!bg.on ? 'install' : bg.v < BG_NEED ? 'update' : !bg.ok ? 'login' : '');
   // 一個按鈕帶你做下一步：安裝 → 重新整理 → 登入
   function bgBox() {
@@ -3565,32 +3565,80 @@ function ttfillMain() {
     const id = await waitFor(() => tipRoom() || null, 1500, 150); fire(['mouseout', 'mouseleave']);
     if (id) { board.id = id; board.src = 'tip'; }
   }
+  /* 後台讀 LIVE dashboard（同一個網站，所以不用打開分頁）：每 10 分鐘在看不見的框裡載入一次，讀完馬上移除，大約 10–30 秒。
+     保護：sandbox 不准它帶走直播頁面、不准開視窗或彈出提示；影片一律靜音並暫停。連續兩次讀不到就停用，不會一直重試。 */
+  const dash = { next: 0, bad: 0, busy: false, data: null, room: '', at: 0, msg: '' };
+  const secOf = (t) => { const m = /^(?:(\d+)\s*h\w*\s*)?(?:(\d+)\s*m\w*\s*)?(?:(\d+(?:\.\d+)?)\s*s\w*)?/i.exec(String(t).trim()); return m && (m[1] || m[2] || m[3]) ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : null; };
+  function dashParse(doc) {
+    const after = (re) => { // 標題旁邊的數字；TikTok 會把「17」和「.28K」分成兩個元素，所以用整格的文字
+      const w = doc.createTreeWalker(doc.body, 4); let n;
+      while ((n = w.nextNode())) {
+        const lb = n.nodeValue.trim(); if (!re.test(lb)) continue;
+        for (let i = 0, b = n.parentElement; i < 4 && b; i++, b = b.parentElement) { const x = (b.textContent || '').trim(), k = x.indexOf(lb), rest = k < 0 ? '' : x.slice(k + lb.length).trim(); if (rest) { if (/^\$?\s*\d/.test(rest)) return rest; break; } }
+      }
+      return '';
+    };
+    const val = (re) => { const m = /^\$?\s*(\d[\d,]*(?:\.\d+)?\s*[KMB]?)(?![\d.])/i.exec(after(re)); return m ? numOf(m[1]) : null; };
+    const o = { imp: val(/^Impressions$/i), views: val(/^Views$/i), gpm: val(/^Show GPM$/i), cmt: val(/^Comment rate$/i), fol: val(/^Follow rate$/i), avgv: secOf(after(/^Avg\. viewing duration per view$/i)) };
+    const auc = val(/^Auction$/), buy = val(/^Buy now$/); if (auc != null && buy != null) o.gmv = Math.round((auc + buy) * 100) / 100;
+    const ls = (doc.body.innerText || '').split('\n').map((x) => x.trim()).filter(Boolean), k = ls.findIndex((x) => /^Duration\b/.test(x)); if (k > 0 && /^[\w.]{2,30}$/.test(ls[k - 1])) o.acct = ls[k - 1];
+    return o;
+  }
+  async function dashRead(room) {
+    dash.busy = true; let f, iv;
+    try {
+      f = document.createElement('iframe');
+      f.setAttribute('sandbox', 'allow-scripts allow-same-origin'); f.setAttribute('allow', "autoplay 'none'; camera 'none'; microphone 'none'; fullscreen 'none'");
+      f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.inert = true;
+      f.style.cssText = 'position:fixed;left:-4000px;top:0;width:1440px;height:900px;border:0;opacity:0;pointer-events:none;z-index:-1';
+      f.src = location.origin + '/workbench/live/overview?room_id=' + room + '&region=us';
+      const quiet = () => { try { f.contentDocument.querySelectorAll('video,audio').forEach((v) => { v.muted = true; v.volume = 0; if (!v.paused) v.pause(); }); } catch (e) { /* 還沒好 */ } };
+      document.body.appendChild(f); iv = setInterval(quiet, 150);
+      let got = null;
+      for (const t0 = Date.now(); Date.now() - t0 < 30000;) {
+        await sleep(800); let d = null; try { d = f.contentDocument; } catch (e) { throw new Error(L('TikTok 不允許在後台讀取', 'TikTok does not allow reading it in the background')); }
+        if (!d || !d.body) continue; const o = dashParse(d);
+        if (o.imp != null && o.views != null) { if (got && got.imp === o.imp && got.views === o.views) { got = o; break; } got = o; } // 連續兩次一樣才算載入好
+      }
+      if (!got) throw new Error(L('讀不到 LIVE dashboard', 'Could not read the LIVE dashboard'));
+      dash.data = got; dash.room = room; dash.at = Date.now(); dash.bad = 0; dash.msg = '';
+    } catch (e) { dash.bad++; dash.msg = (e && e.message) || String(e); LOG('LIVE dashboard', e); }
+    finally { clearInterval(iv); if (f) { try { f.src = 'about:blank'; } catch (e) { /* 空 */ } f.remove(); } dash.busy = false; paintBoard(); }
+  }
+  function dashMaybe(room) {
+    if (!state.boardFull || dash.busy || busy || dash.bad >= 2 || Date.now() < dash.next) return;
+    dash.next = Date.now() + 10 * 60000; dashRead(room);
+  }
   function boardSay(t, c) { board.msg = t; board.cls = c || ''; paintBoard(); }
   function paintBoard() {
     const el = $('ttf-board'); if (!el) return; el.classList.toggle('hide', !teamOn()); if (!teamOn()) return;
     const o = state.libUrl || state.teamUrl || '';
-    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div>${bgStep() ? '<div data-bg style="margin-top:8px"></div>' : ''}`;
+    el.innerHTML = `<div class="top"><div class="grow"><div class="nm">${L('直播總覽', 'Live overview')}</div><div class="meta" style="white-space:normal">${escapeHtml(board.msg || L('等直播開始', 'Waiting for a LIVE'))}</div></div>${o ? `<a class="btn dark" style="text-decoration:none" target="_blank" rel="noopener" href="${escapeHtml(o)}/live-board.html">${L('打開總覽', 'Open')}</a>` : ''}</div><label class="meta" style="display:flex;gap:7px;align-items:flex-start;margin-top:8px;white-space:normal;cursor:pointer"><input type="checkbox" data-full ${state.boardFull ? 'checked' : ''} style="margin:2px 0 0"><span>${L('在後台讀 LIVE dashboard（曝光、觀看、GPM、帳號名稱），每 10 分鐘一次', 'Read the LIVE dashboard in the background every 10 min (impressions, views, GPM, account)')}${state.boardFull ? `<br>${escapeHtml(dash.busy ? L('讀取中…', 'Reading…') : dash.bad >= 2 ? L('已停用：', 'Stopped: ') + dash.msg : dash.msg || (dash.at ? L('最後讀取 ', 'Last read ') + new Date(dash.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''))}` : ''}</span></label>${bgStep() ? '<div data-bg style="margin-top:8px"></div>' : ''}`;
     const bx = el.querySelector('[data-bg]'); if (bx) bgFill(bx);
+    el.querySelector('[data-full]').onchange = (e) => { state.boardFull = e.target.checked; dash.bad = 0; dash.next = 0; dash.msg = ''; saveState(); paintBoard(); };
   }
   async function boardTick() {
     if (!teamOn() || board.busy || Date.now() < board.next) return;
-    if (!bg.ok || bg.v < BG_NEED) { board.next = Date.now() + 15000; return boardSay(L('完成下面這一步就會開始上傳', 'Finish the step below to start uploading')); }
+    if (!bg.ok || bg.v < 1.2) { board.next = Date.now() + 15000; return boardSay(L('完成下面這一步就會開始上傳', 'Finish the step below to start uploading')); }
     board.busy = true;
     try {
       board.next = Date.now() + 60000;
       const ck = liveClock(); if (!ck) { board.id = ''; board.start = 0; if (window.__ttNet) window.__ttNet.room = ''; board.next = Date.now() + 20000; return boardSay(L('等直播開始', 'Waiting for a LIVE')); }
       const start = Date.now() - ck.ms;
-      if (board.start && start - board.start > 120000) { board.id = ''; board.hoverAt = 0; if (window.__ttNet) window.__ttNet.room = ''; } // 換了一場直播
+      if (board.start && start - board.start > 120000) { board.id = ''; board.hoverAt = 0; dash.data = null; dash.next = 0; dash.bad = 0; if (window.__ttNet) window.__ttNet.room = ''; } // 換了一場直播
       board.start = start;
       await findRoom(ck);
       if (!board.id) { board.next = Date.now() + 20000; return boardSay(L('讀不到 Room ID：請把滑鼠移到上方的直播時間一下', 'Room ID not found — hover over the LIVE timer at the top')); }
       const gmv = statOf(/^(attributed\s+)?gmv$/i); if (gmv == null) return boardSay(L('讀不到 GMV：請在畫面上顯示 LIVE analytics', 'GMV not found — show LIVE analytics on this page'));
       try { const k = 'ttf_board_' + board.id, l = JSON.parse(localStorage.getItem(k) || '{}'); if (l.t && l.p !== pageId && Date.now() - l.t < 90000) return boardSay(L('這台電腦的另一個分頁正在上傳', 'Another tab on this computer is uploading')); localStorage.setItem(k, JSON.stringify({ t: Date.now(), p: pageId })); } catch (e) { /* 空 */ }
       const od = live.on ? live.orders.filter((o) => o.at >= start - 60000) : [], ff = od.filter((o) => o.payFail && !o.paid), n = (x) => (x == null ? undefined : x);
-      const re = await bgAsk('room', { id: board.id, day: ymd(start), label: board.pt = boardPt(start), start, gmv, items: n(statOf(/^(attributed\s+)?items sold$/i)), viewers: n(statOf(/^current viewers$/i)), clicks: n(statOf(/^product clicks$/i)), ttr: n(statOf(/^tap-through rate$/i)),
+      const dd = state.boardFull && dash.data && dash.room === board.id ? dash.data : {};
+      // 直播頁面超過 $1,000 只顯示 $2.34K；dashboard 的數字較準時用它（兩個要相差不到 1% 才相信）
+      const g2 = dd.gmv > gmv && dd.gmv - gmv <= Math.max(10, gmv * 0.01) ? dd.gmv : gmv;
+      const re = await bgAsk('room', { ...dd, id: board.id, day: ymd(start), label: board.pt = boardPt(start), start, gmv: g2, items: n(statOf(/^(attributed\s+)?items sold$/i)), viewers: n(statOf(/^current viewers$/i)), clicks: n(statOf(/^product clicks$/i)), ttr: n(statOf(/^tap-through rate$/i)), avgv: n(statOf(/^avg\. viewing duration$/i)),
         ...(live.on ? { buyers: new Set(od.filter((o) => o.paid).map((o) => strictKey(o.winner))).size, failN: ff.length, failAmt: Math.round(ff.reduce((a, o) => a + (numOf(o.price) || 0), 0) * 100) / 100 } : {}) });
       if (re.role === 'follow') { board.next = Date.now() + 120000; boardSay(L(`另一台電腦正在上傳這個直播間（…${board.id.slice(-4)}）`, `Another computer is uploading this room (…${board.id.slice(-4)})`)); }
-      else boardSay(`${board.pt} · $${gmv.toLocaleString('en-US')} · …${board.id.slice(-4)} · ${L('已更新', 'updated')} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+      else { dashMaybe(board.id); boardSay(`${board.pt} · $${gmv.toLocaleString('en-US')} · …${board.id.slice(-4)} · ${L('已更新', 'updated')} ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`); }
     } catch (e) { LOG('直播總覽', e); boardSay(L('上傳失敗，會自動再試：', 'Upload failed, will retry: ') + ((e && e.message) || e)); }
     finally { board.busy = false; }
   }

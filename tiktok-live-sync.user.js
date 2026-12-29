@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         TikTok Live小助手 · 後台同步
 // @namespace    bunnyle.tiktok.live.sync
-// @version      1.2
+// @version      1.3
 // @description  讓 TikTok Live小助手在後台同步商品庫，不用彈出視窗。只負責連線，不會讀取或改動 TikTok 頁面。
 // @author       Lok
 // @match        https://shop.tiktok.com/streamer/live/*
@@ -24,7 +24,7 @@
    - 之後小助手用 postMessage 請它讀寫商品庫（tk/__lib）和圖片（tk/__limg_…），不碰其他資料。 */
 (function () {
   'use strict';
-  const VER = '1.2', send = (m) => window.postMessage(m, location.origin);
+  const VER = '1.3', send = (m) => window.postMessage(m, location.origin);
 
   /* ---------- 同步頁：取得登入憑證 ---------- */
   if (/\.netlify\.app$/.test(location.hostname)) {
@@ -108,7 +108,8 @@
       if (cur && cur.by !== ME) { const s = seen[k]; if (!s || s.seq !== cur.seq) { seen[k] = { seq: cur.seq, t: Date.now() }; return { role: 'follow' }; } if (Date.now() - s.t < 150000) return { role: 'follow' }; }
       const o = { id: d.id, label: txt(d.label, 40), start: Math.round(+d.start || 0), by: ME, seq: Math.random().toString(36).slice(2) };
       if (cur && cur.start) o.start = cur.start;
-      for (const f of ['gmv', 'items', 'viewers', 'clicks', 'ttr', 'buyers', 'failN', 'failAmt']) if (Number.isFinite(d[f])) o[f] = d[f];
+      if (/^[\w.]{2,30}$/.test(d.acct || '')) o.acct = d.acct;
+      for (const f of ['gmv', 'items', 'viewers', 'clicks', 'ttr', 'imp', 'views', 'gpm', 'cmt', 'fol', 'avgv']) if (Number.isFinite(d[f])) o[f] = d[f];
       const m = 'm' + Math.floor(Date.now() / 300000), mask = Object.keys(o).map((f) => `rooms.${k}.${f}`).concat(`rooms.${k}.hist.${m}`, 'board'); // 每 5 分鐘留一點，用來算每小時
       await commit([{ update: { name: root() + '/' + path, fields: encF({ board: d.day, rooms: { [k]: { ...o, hist: { [m]: txt(d.gmv + '|' + (o.items || 0) + '|' + Date.now(), 60) } } } }) }, updateMask: { fieldPaths: mask }, updateTransforms: [{ fieldPath: `rooms.${k}.srv`, setToServerValue: 'REQUEST_TIME' }] }]);
       return { role: 'lead' };
